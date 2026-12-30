@@ -34,4 +34,9 @@
 
 <img src="./assets/connect-footer.svg" width="100%" alt="Purbalingga, ID · UNSOED · github.com/fatakarim" />
 
+<img src="./assets/cyber-divider.svg" width="100%" alt="" />
+
+<!-- 4. Animated Cyber-Dino Arcade Footer -->
+<img src="./assets/cyber-dino.svg" width="100%" alt="Cyber-Dino Arcade — Animated Cyberpunk Dino Runner" />
+
 </div>
