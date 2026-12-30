@@ -560,7 +560,7 @@ connect_footer_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" he
   </g>
   <path d="M 12 0 L 1088 0 L 1088 36 Q 1088 50 1074 50 L 26 50 Q 12 50 12 36 Z" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
   <rect x="40" y="47" width="1020" height="2.4" rx="1.2" fill="url(#cfWave)" opacity="0.85"/>
-  <text x="550" y="30" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_DIM}">PURBALINGGA, ID  ·  UNSOED 2027  ·  <tspan fill="#22d3ee">github.com/fatakarim</tspan>  ·  AUTO-SYNCED {html.escape(updated_utc)}</text>
+  <text x="550" y="30" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_DIM}">PURBALINGGA, ID  ·  UNSOED  ·  <tspan fill="#22d3ee">github.com/fatakarim</tspan>  ·  AUTO-SYNCED {html.escape(updated_utc)}</text>
 </svg>
 """
 with open(os.path.join(OUT_DIR, "connect-footer.svg"), "w", encoding="utf-8") as fh:

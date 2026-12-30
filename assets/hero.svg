@@ -246,7 +246,7 @@
       <rect width="182" height="24" rx="5" fill="#050811" fill-opacity="0.74" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.5"/>
       <circle cx="14" cy="12" r="3.5" fill="#34d399"/>
       <circle class="radar1" cx="14" cy="12" r="3.5" fill="none" stroke="#34d399" stroke-width="1.2"/>
-      <text x="26" y="16" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#cbd5e1" letter-spacing="0.8">SYS // ONLINE · ARM64</text>
+      <text x="26" y="16" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#cbd5e1" letter-spacing="0.8">SYS // ONLINE · ID</text>
     </g>
 
     <!-- Eyebrow pill -->
@@ -294,9 +294,9 @@
 
     <!-- Animated rotating tagline quote -->
     <g transform="translate(50, 356)">
-      <text class="rot-slot-1" x="0" y="0" opacity="1" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#cbd5e1">"Rootless Linux containers on ARM64. Practical security research."</text>
-      <text class="rot-slot-2" x="0" y="0" opacity="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#22d3ee">"Zero-SIGSYS binary rewriting · Mini-CRIU v7 · Vulkan Compute ICD."</text>
-      <text class="rot-slot-3" x="0" y="0" opacity="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#34d399">"Break it safely, explain the root cause, ship the fix."</text>
+      <text class="rot-slot-1" x="0" y="0" opacity="1" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#cbd5e1">"Exploring systems engineering, AI security, and practical automation."</text>
+      <text class="rot-slot-2" x="0" y="0" opacity="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#22d3ee">"Clean code, defense-in-depth mindset, real-world tooling."</text>
+      <text class="rot-slot-3" x="0" y="0" opacity="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-style="italic" fill="#34d399">"Break it safely, understand the root cause, ship the fix."</text>
     </g>
 
     <!-- Glowing seamless seam line between Hero Art and Integrated About Me Deck -->
@@ -331,35 +331,35 @@
       </g>
       <text x="1012" y="21" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#34d399">LIVE</text>
 
-      <!-- Left Column: Animated Creative Bio -->
+      <!-- Left Column: Animated Balanced Bio -->
       <g transform="translate(22, 60)">
         <text class="line-fade-1" x="0" y="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="url(#accentShift)">Halo, aku Fata</text>
-        <text class="line-fade-1" x="114" y="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" fill="#e2e8f0">— mahasiswa <tspan font-weight="700" fill="#a5b4fc">UNSOED (2027)</tspan> yang suka ngoprek sistem sampai akar.</text>
+        <text class="line-fade-1" x="114" y="0" font-family="'DejaVu Sans', sans-serif" font-size="13.5" fill="#e2e8f0">— mahasiswa <tspan font-weight="700" fill="#a5b4fc">UNSOED</tspan>, antusias di programming, AI &amp; security.</text>
 
-        <text class="line-fade-2" x="0" y="25" font-family="'DejaVu Sans Mono', monospace" font-size="11.8" fill="#cbd5e1"><tspan fill="#22d3ee" font-weight="700">[SYS]</tspan>  Bangun container engine ARM64 100% non-root (<tspan fill="#22d3ee" font-weight="700">vroot v4.4.0</tspan>) di C &amp; Assembly.</text>
-        <text class="line-fade-3" x="0" y="49" font-family="'DejaVu Sans Mono', monospace" font-size="11.8" fill="#cbd5e1"><tspan fill="#34d399" font-weight="700">[SEC]</tspan>  Audit OWASP Top 10 &amp; disclosure di <tspan fill="#34d399" font-weight="700">@zeonmaltius</tspan> (8 temuan: 2H · 4M · 1L · 1I).</text>
-        <text class="line-fade-4" x="0" y="73" font-family="'DejaVu Sans Mono', monospace" font-size="11.8" fill="#cbd5e1"><tspan fill="#a78bfa" font-weight="700">[DEV]</tspan>  Zero-dep CLI Python 3, server MCP Node.js, &amp; otomasi Android/Chromium.</text>
+        <text class="line-fade-2" x="0" y="25" font-family="'DejaVu Sans Mono', monospace" font-size="11.6" fill="#cbd5e1"><tspan fill="#22d3ee" font-weight="700">[SYS]</tspan>  Eksplorasi Linux internals, runtime ARM64, CLI &amp; otomasi sistem.</text>
+        <text class="line-fade-3" x="0" y="49" font-family="'DejaVu Sans Mono', monospace" font-size="11.6" fill="#cbd5e1"><tspan fill="#34d399" font-weight="700">[SEC]</tspan>  Web AppSec (OWASP), AI security &amp; riset disclosure (<tspan fill="#34d399" font-weight="700">@zeonmaltius</tspan>).</text>
+        <text class="line-fade-4" x="0" y="73" font-family="'DejaVu Sans Mono', monospace" font-size="11.6" fill="#cbd5e1"><tspan fill="#a78bfa" font-weight="700">[DEV]</tspan>  Backend API, protokol MCP, integrasi AI &amp; otomasi cross-platform.</text>
       </g>
 
       <!-- Vertical Cyber Divider inside About Panel -->
       <line x1="696" y1="50" x2="696" y2="146" stroke="#1e293b" stroke-width="1.2"/>
 
-      <!-- Right Column: 3 Animated Glowing Telemetry Chips -->
+      <!-- Right Column: 3 Animated Balanced Focus Chips -->
       <g transform="translate(716, 48)">
         <rect class="chip-glow-1" x="0" y="0" width="306" height="29" rx="8" fill="#111d36" stroke="#22d3ee" stroke-width="1"/>
         <circle cx="15" cy="14.5" r="3.5" fill="#22d3ee"/>
-        <text x="27" y="18.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">vroot</text>
-        <text x="306" y="18.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#22d3ee">vk=130 · 6/6 Gates · 343+ Tests</text>
+        <text x="27" y="18.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">Systems</text>
+        <text x="306" y="18.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#22d3ee">C · ARM64 · Linux · CLI</text>
 
         <rect class="chip-glow-2" x="0" y="36" width="306" height="29" rx="8" fill="#111d36" stroke="#34d399" stroke-width="1"/>
         <circle cx="15" cy="50.5" r="3.5" fill="#34d399"/>
-        <text x="27" y="54.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">AppSec</text>
-        <text x="306" y="54.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#34d399">8 Findings · Coordinated Disclosure</text>
+        <text x="27" y="54.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">Security</text>
+        <text x="306" y="54.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#34d399">OWASP · AI Sec · Disclosure</text>
 
         <rect class="chip-glow-3" x="0" y="72" width="306" height="29" rx="8" fill="#111d36" stroke="#a78bfa" stroke-width="1"/>
         <circle cx="15" cy="86.5" r="3.5" fill="#a78bfa"/>
-        <text x="27" y="90.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">Campus</text>
-        <text x="306" y="90.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#a78bfa">UNSOED · Expected 2027</text>
+        <text x="27" y="90.5" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">Build</text>
+        <text x="306" y="90.5" dx="-12" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#a78bfa">Python · Node.js · MCP · AI</text>
       </g>
     </g>
 
