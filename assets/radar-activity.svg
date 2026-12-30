@@ -129,6 +129,6 @@
   </g>
 
   <!-- Bottom terminal prompt -->
-  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-30 19:50 UTC</text>
+  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-30 19:55 UTC</text>
   <rect class="r-blink" x="922" y="227" width="6.5" height="12.5" rx="1" fill="#22d3ee"/>
 </svg>

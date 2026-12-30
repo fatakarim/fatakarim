@@ -66,10 +66,30 @@ def pick_repo(name):
             return r
     return None
 
+LANG_COLORS = {
+    "Python": "#38bdf8",
+    "C": "#818cf8",
+    "C++": "#f472b6",
+    "Assembly": "#f59e0b",
+    "Makefile": "#84cc16",
+    "JavaScript": "#fbbf24",
+    "TypeScript": "#60a5fa",
+    "HTML": "#fb923c",
+    "CSS": "#c084fc",
+    "Shell": "#34d399",
+}
+
+def lang_color(name, fallback="#22d3ee", gh_color=None):
+    if name in LANG_COLORS:
+        return LANG_COLORS[name]
+    if gh_color and gh_color.lower() not in ("#555555", "#000000", "#111111"):
+        return gh_color
+    return fallback
+
 def repo_metrics(repo_name, fallback_lang, fallback_pct):
     r = pick_repo(repo_name)
     if not r:
-        return 0, "", fallback_lang, fallback_pct
+        return 0, "", fallback_lang, fallback_pct, [(fallback_lang, float(fallback_pct), lang_color(fallback_lang))]
     stars = int(r["stargazerCount"])
     pushed = fmt_date(r.get("pushedAt", ""))
     edges = r["languages"]["edges"]
@@ -77,9 +97,14 @@ def repo_metrics(repo_name, fallback_lang, fallback_pct):
     if edges and tot > 0:
         lang = edges[0]["node"]["name"]
         pct = int(round(int(edges[0]["size"]) * 100.0 / tot))
+        breakdown = [
+            (e["node"]["name"], int(e["size"]) * 100.0 / tot, lang_color(e["node"]["name"], gh_color=e["node"].get("color")))
+            for e in edges
+        ]
     else:
         lang, pct = fallback_lang, fallback_pct
-    return stars, pushed, lang, pct
+        breakdown = [(fallback_lang, float(fallback_pct), lang_color(fallback_lang))]
+    return stars, pushed, lang, pct, breakdown
 
 updated_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
@@ -91,7 +116,16 @@ TEXT_MUTED = "#94a3b8"
 TEXT_DIM = "#64748b"
 
 def short_lang(name):
-    return {"Python": "Py", "JavaScript": "JS", "TypeScript": "TS", "HTML": "HTML", "CSS": "CSS"}.get(name, name[:4])
+    return {
+        "Python": "Py",
+        "JavaScript": "JS",
+        "TypeScript": "TS",
+        "HTML": "HTML",
+        "CSS": "CSS",
+        "Assembly": "ASM",
+        "Makefile": "Make",
+        "Shell": "Sh",
+    }.get(name, name[:4])
 
 # ---------------------------------------------------------------------------
 # 1. ANIMATED CYBER DIVIDER (1100 x 18)
@@ -370,12 +404,73 @@ with open(os.path.join(OUT_DIR, "repos-header.svg"), "w", encoding="utf-8") as f
 # ---------------------------------------------------------------------------
 # 5. INDIVIDUAL CLICKABLE ANIMATED NEON REPO CARDS (ALL 5 PUBLIC REPOS!)
 # ---------------------------------------------------------------------------
-def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct, lang_label, accent, track, delay=0.0):
+def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct, lang_label, breakdown, accent, track, delay=0.0):
     r_ring = 30
     circ = 2 * math.pi * r_ring
-    dash = circ * (pct / 100.0)
     tag_w = len(tag) * 7.2 + 18
     perim = 2 * (width - 2) + 2 * (height - 2)
+
+    # Multi-segment animated donut ring (shows ALL languages proportionally!)
+    ring_segs = []
+    offset = 0.0
+    for idx, (lname, lpct, lcol) in enumerate(breakdown):
+        seg_len = circ * (lpct / 100.0)
+        if seg_len < 0.8:
+            continue
+        vis_len = max(1.6, seg_len - (1.8 if len(breakdown) > 1 and seg_len > 3.5 else 0.0))
+        seg_delay = delay + idx * 0.12
+        ring_segs.append(
+            f'<circle r="{r_ring}" fill="none" stroke="{lcol}" stroke-width="6.8" stroke-linecap="butt" '
+            f'stroke-dasharray="{vis_len:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" transform="rotate(-90)">'
+            f'<animate attributeName="stroke-dasharray" from="0 {circ:.2f}" to="{vis_len:.2f} {circ:.2f}" dur="1.15s" begin="{seg_delay:.2f}s" fill="freeze"/>'
+            f'</circle>'
+        )
+        offset += seg_len
+
+    # Proportional stacked horizontal language bar (real bytes from GitHub API)
+    bar_x = 20
+    bar_y = 120
+    bar_w = width - 40
+    bar_h = 5.5
+    bar_segs = []
+    bx = 0.0
+    for idx, (lname, lpct, lcol) in enumerate(breakdown):
+        sw = bar_w * (lpct / 100.0)
+        if idx == len(breakdown) - 1:
+            sw = max(0.0, bar_w - bx)
+        else:
+            sw = max(2.2 if lpct > 0 else 0.0, sw)
+        if sw <= 0:
+            continue
+        bar_segs.append(
+            f'<rect x="{bar_x + bx:.2f}" y="{bar_y}" width="{sw:.2f}" height="{bar_h}" fill="{lcol}">'
+            f'<animate attributeName="width" from="0" to="{sw:.2f}" dur="1.1s" begin="{delay + idx*0.1:.2f}s" fill="freeze"/>'
+            f'</rect>'
+        )
+        bx += sw
+
+    # Compact real language percentage legend (auto-fits card width with zero overflow)
+    leg_y = 139
+    leg_x = 20.0
+    leg_svg = []
+    max_x = width - 18
+    for idx, (lname, lpct, lcol) in enumerate(breakdown):
+        # Format cleanly: e.g. "52.8%" or "100%" or "0.1%"
+        pct_txt = "100%" if lpct >= 99.95 else (f"{lpct:.1f}%" if lpct >= 0.1 else "<0.1%")
+        txt = f"{short_lang(lname)} {pct_txt}"
+        est_w = 10 + len(txt) * 5.6 + 9
+        if idx > 0 and leg_x + est_w > max_x:
+            # Show "+N" indicator if narrow card cannot fit the tiniest tail item
+            rem = len(breakdown) - idx
+            leg_svg.append(f'<text x="{leg_x:.1f}" y="{leg_y}" font-family="{FONT_MONO}" font-size="8.8" fill="{TEXT_DIM}">+{rem}</text>')
+            break
+        leg_svg.append(f'<circle cx="{leg_x + 3.2:.1f}" cy="{leg_y - 3.1}" r="2.8" fill="{lcol}"/>')
+        leg_svg.append(
+            f'<text x="{leg_x + 9.2:.1f}" y="{leg_y}" font-family="{FONT_MONO}" font-size="8.9" font-weight="600" fill="{TEXT_MUTED}">'
+            f'<tspan fill="{TEXT_MAIN}">{html.escape(short_lang(lname))}</tspan> {pct_txt}</text>'
+        )
+        leg_x += est_w
+
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <defs>
     <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
@@ -388,6 +483,7 @@ def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct,
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="rc"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14"/></clipPath>
+    <clipPath id="lbarClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="2.75"/></clipPath>
   </defs>
   <style><![CDATA[
     .edge-run {{
@@ -420,26 +516,30 @@ def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct,
   </rect>
 
   <!-- Content -->
-  <text x="20" y="38" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{TEXT_MAIN}">{html.escape(name)}</text>
-  <rect x="20" y="48" width="{tag_w:.1f}" height="19" rx="9.5" fill="{track}" stroke="{accent}" stroke-width="1" stroke-opacity="0.78"/>
-  <text x="{20 + tag_w/2:.1f}" y="61" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{accent}">{html.escape(tag)}</text>
+  <text x="20" y="36" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{TEXT_MAIN}">{html.escape(name)}</text>
+  <rect x="20" y="45" width="{tag_w:.1f}" height="18" rx="9" fill="{track}" stroke="{accent}" stroke-width="1" stroke-opacity="0.78"/>
+  <text x="{20 + tag_w/2:.1f}" y="57.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{accent}">{html.escape(tag)}</text>
 
-  <text x="20" y="90" font-family="{FONT_SANS}" font-size="12" fill="{TEXT_MUTED}">{html.escape(desc1)}</text>
-  <text x="20" y="108" font-family="{FONT_SANS}" font-size="10.8" fill="{TEXT_DIM}">{html.escape(desc2)}</text>
+  <text x="20" y="86" font-family="{FONT_SANS}" font-size="11.8" fill="{TEXT_MUTED}">{html.escape(desc1)}</text>
+  <text x="20" y="103" font-family="{FONT_SANS}" font-size="10.6" fill="{TEXT_DIM}">{html.escape(desc2)}</text>
 
-  <circle cx="24" cy="{height-20}" r="3.2" fill="{accent}">
+  <!-- Real Stacked Language Bar + Percentage Legend -->
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="2.75" fill="#1a243d"/>
+  <g clip-path="url(#lbarClip)">
+    {''.join(bar_segs)}
+  </g>
+  {''.join(leg_svg)}
+
+  <circle cx="24" cy="{height-19}" r="3.1" fill="{accent}">
     <animate attributeName="opacity" values="0.4;1;0.4" dur="1.9s" begin="{delay:.2f}s" repeatCount="indefinite"/>
   </circle>
-  <text x="34" y="{height-16}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{accent}">{html.escape(meta)}</text>
-  <text x="{width - 20}" y="{height-16}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="#64748b">OPEN ↗</text>
+  <text x="34" y="{height-15}" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{accent}">{html.escape(meta)}</text>
+  <text x="{width - 20}" y="{height-15}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="#64748b">OPEN ↗</text>
 
-  <!-- Animated Orbital Donut Ring -->
-  <g transform="translate({width - 54}, 66)">
+  <!-- Animated Multi-Segment Orbital Donut Ring -->
+  <g transform="translate({width - 54}, 60)">
     <circle r="{r_ring}" fill="none" stroke="{track}" stroke-width="6.8"/>
-    <circle r="{r_ring}" fill="none" stroke="{accent}" stroke-width="6.8" stroke-linecap="round"
-      stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90)">
-      <animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{dash:.1f} {circ:.1f}" dur="1.3s" begin="{delay:.2f}s" fill="freeze"/>
-    </circle>
+    {''.join(ring_segs)}
     <circle r="{r_ring + 7.5}" fill="none" stroke="{accent}" stroke-width="1" stroke-dasharray="6 10" opacity="0.5">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
     </circle>
@@ -451,24 +551,24 @@ def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct,
     with open(os.path.join(OUT_DIR, filename), "w", encoding="utf-8") as fh:
         fh.write(svg)
 
-# Row 1: 3 cards (354 x 150 each)
+# Row 1: 3 cards (354 x 176 each)
 r1 = [
     ("repo-vroot.svg", "vroot", "v4.4.0", "Rootless ARM64 OCI container engine", "Zero-SIGSYS · Mini-CRIU v7 · Vulkan ICD", "MPL-2.0", "#22d3ee", "#13293f", "Python", 53, 0.0),
     ("repo-toolkit.svg", "fata-termux-toolkit", "v3.0", "Zero-dep AppSec audit & recon CLI", "Headers · CORS · Passive OSINT · Action", "MIT", "#34d399", "#102826", "Python", 100, 0.6),
     ("repo-mcp.svg", "android-browser-mcp", "MCP", "Sandboxed ADB & Chromium bridge", "JSON-RPC 2.0 · 44 tools · execFile", "MIT", "#a78bfa", "#211b3b", "JavaScript", 94, 1.2),
 ]
 for fn, rname, tag, d1, d2, lic, acc, trk, fl, fp, dly in r1:
-    st, dt, lg, pc = repo_metrics(rname, fl, fp)
-    build_repo_card(fn, 354, 150, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), acc, trk, dly)
+    st, dt, lg, pc, brk = repo_metrics(rname, fl, fp)
+    build_repo_card(fn, 354, 176, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), brk, acc, trk, dly)
 
-# Row 2: 2 wider cards (539 x 150 each) — all remaining public repos!
+# Row 2: 2 wider cards (539 x 176 each) — all remaining public repos!
 r2 = [
     ("repo-jarvis.svg", "jarvis-whatsapp-ai", "AI BOT", "WhatsApp 1:1 triage assistant (Gemini 2.5 Flash)", "Baileys multi-device · 0 LLM calls on groups · .env isolated", "MIT", "#f472b6", "#31162c", "JavaScript", 100, 0.9),
     ("repo-portfolio.svg", "fatakarim.github.io", "WEB", "Engineering portfolio, RCA writeups & DNS analyzer", "Client-side Cloudflare DoH (SPF / DMARC / CAA) · RFC 9116", "LIVE", "#fb923c", "#301d12", "HTML", 66, 1.5),
 ]
 for fn, rname, tag, d1, d2, lic, acc, trk, fl, fp, dly in r2:
-    st, dt, lg, pc = repo_metrics(rname, fl, fp)
-    build_repo_card(fn, 539, 150, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), acc, trk, dly)
+    st, dt, lg, pc, brk = repo_metrics(rname, fl, fp)
+    build_repo_card(fn, 539, 176, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), brk, acc, trk, dly)
 
 # ---------------------------------------------------------------------------
 # 6. UNIFIED ANIMATED CONNECT HUB (Header + 5 Seamless Neon Tiles + Footer)
