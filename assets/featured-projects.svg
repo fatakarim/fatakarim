@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="198" viewBox="0 0 1100 198">
+  <defs>
+    <linearGradient id="wrapGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="198" rx="16" fill="#070b14"/>
+  <rect x="12" y="12" width="1076" height="174" rx="14" fill="url(#wrapGrad)" stroke="#24304a" stroke-width="1.2"/>
+  <rect x="28" y="27" width="4" height="16" rx="2" fill="#818cf8"/>
+  <text x="40" y="40" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">FEATURED PROJECTS</text>
+  <text x="1072" y="40" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">click links below to explore →</text>
+  
+  <g transform="translate(20, 54)">
+    <rect width="342" height="126" rx="12" fill="#131c31" stroke="#26334f" stroke-width="1.1"/>
+    <rect x="0" y="18" width="3" height="90" rx="1.5" fill="#22d3ee" opacity="0.85"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="15" font-weight="800" fill="#f1f5f9">vroot</text>
+    <rect x="18" y="42" width="58" height="18" rx="9" fill="#16243d" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.7"/>
+    <text x="47.0" y="54.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#22d3ee">v4.4.0</text>
+    <text x="18" y="79" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11.5" fill="#94a3b8">Rootless ARM64 OCI container engine</text>
+    <text x="18" y="95" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="10.5" fill="#64748b">Zero-SIGSYS · Mini-CRIU v7 · Vulkan ICD</text>
+    <text x="18" y="114" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#22d3ee">★ 4   ·   MPL-2.0   ·   Dec 30</text>
+
+    <!-- Donut Ring -->
+    <g transform="translate(294, 56)">
+      <circle r="28" fill="none" stroke="#16243d" stroke-width="6.5"/>
+      <circle r="28" fill="none" stroke="#22d3ee" stroke-width="6.5" stroke-linecap="round"
+        stroke-dasharray="93.2 175.9" transform="rotate(-90)"/>
+      <text y="3" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="800" fill="#f1f5f9">53%</text>
+      <text y="15" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#64748b">Python</text>
+    </g>
+  </g>
+  <g transform="translate(378, 54)">
+    <rect width="342" height="126" rx="12" fill="#131c31" stroke="#26334f" stroke-width="1.1"/>
+    <rect x="0" y="18" width="3" height="90" rx="1.5" fill="#34d399" opacity="0.85"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="15" font-weight="800" fill="#f1f5f9">fata-termux-toolkit</text>
+    <rect x="18" y="42" width="44" height="18" rx="9" fill="#102826" stroke="#34d399" stroke-width="0.9" stroke-opacity="0.7"/>
+    <text x="40.0" y="54.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#34d399">v3.0</text>
+    <text x="18" y="79" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11.5" fill="#94a3b8">Zero-dep AppSec audit &amp; recon CLI</text>
+    <text x="18" y="95" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="10.5" fill="#64748b">Headers · CORS · Passive OSINT · Action</text>
+    <text x="18" y="114" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#34d399">CI Pass   ·   MIT   ·   10/10 Tests</text>
+
+    <!-- Donut Ring -->
+    <g transform="translate(294, 56)">
+      <circle r="28" fill="none" stroke="#102826" stroke-width="6.5"/>
+      <circle r="28" fill="none" stroke="#34d399" stroke-width="6.5" stroke-linecap="round"
+        stroke-dasharray="175.9 175.9" transform="rotate(-90)"/>
+      <text y="3" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="800" fill="#f1f5f9">100%</text>
+      <text y="15" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#64748b">Py</text>
+    </g>
+  </g>
+  <g transform="translate(736, 54)">
+    <rect width="342" height="126" rx="12" fill="#131c31" stroke="#26334f" stroke-width="1.1"/>
+    <rect x="0" y="18" width="3" height="90" rx="1.5" fill="#a78bfa" opacity="0.85"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="15" font-weight="800" fill="#f1f5f9">android-browser-mcp</text>
+    <rect x="18" y="42" width="37" height="18" rx="9" fill="#201b38" stroke="#a78bfa" stroke-width="0.9" stroke-opacity="0.7"/>
+    <text x="36.5" y="54.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#a78bfa">MCP</text>
+    <text x="18" y="79" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11.5" fill="#94a3b8">Sandboxed ADB &amp; Chromium bridge</text>
+    <text x="18" y="95" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="10.5" fill="#64748b">JSON-RPC 2.0 · 44 tools · execFile</text>
+    <text x="18" y="114" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#a78bfa">CI Pass   ·   MIT   ·   Node.js 20+</text>
+
+    <!-- Donut Ring -->
+    <g transform="translate(294, 56)">
+      <circle r="28" fill="none" stroke="#201b38" stroke-width="6.5"/>
+      <circle r="28" fill="none" stroke="#a78bfa" stroke-width="6.5" stroke-linecap="round"
+        stroke-dasharray="165.4 175.9" transform="rotate(-90)"/>
+      <text y="3" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="800" fill="#f1f5f9">94%</text>
+      <text y="15" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#64748b">JS</text>
+    </g>
+  </g>
+</svg>
