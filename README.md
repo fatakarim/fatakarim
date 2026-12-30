@@ -1,48 +1,38 @@
 <div align="center">
 
-<!-- Cinematic Hero Banner -->
+<!-- 1. Animated Cyberpunk Hero -->
 <a href="https://fatakarim.github.io">
-  <img src="./assets/hero.png" width="100%" alt="Fata Fatikhul Karim — Systems, Application Security & Backend Engineer" />
+  <img src="./assets/hero.svg" width="100%" alt="Fata Fatikhul Karim — Systems, Application Security & Backend Engineer" />
 </a>
 
-<!-- Quick Action Links -->
-<p>
-  <a href="https://fatakarim.github.io"><img src="https://img.shields.io/badge/Portfolio-fatakarim.github.io-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://github.com/fatakarim/vroot"><img src="https://img.shields.io/badge/vroot-v4.4.0-0EA5E9?style=for-the-badge&logo=linux&logoColor=white" alt="vroot v4.4.0" /></a>
-  <a href="https://fatakarim.github.io/Fata-Fatikhul-Karim-Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-10B981?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" /></a>
-  <a href="https://www.linkedin.com/in/fata-fatikhul-karim"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://hackerone.com/zeonmaltius"><img src="https://img.shields.io/badge/HackerOne-@zeonmaltius-494649?style=for-the-badge&logo=hackerone&logoColor=white" alt="HackerOne" /></a>
-  <a href="mailto:fatafatikhul@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+<!-- 2. Animated Real GitHub Stats Ribbon -->
+<img src="./assets/stats-row.svg" width="100%" alt="Real GitHub Stats — Stars, Contributions, Public Repos, Followers" />
 
-<!-- Stats Bento Ribbon -->
-<img src="./assets/stats-row.svg" width="100%" alt="GitHub Stats — Stars, Contributions, Public Repos, Followers" />
+<!-- 3. Animated Tech Stack + Real 52-Week Contribution Heatmap -->
+<img src="./assets/bento-middle.svg" width="100%" alt="Tech Stack & Real Contribution Activity Heatmap" />
 
-<!-- Tech Stack + Real 52-Week Contribution Heatmap -->
-<img src="./assets/bento-middle.svg" width="100%" alt="Tech Stack & Contribution Activity" />
+<!-- Animated Neon Divider -->
+<img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
-<!-- Featured Projects Bento Row -->
-<img src="./assets/featured-projects.svg" width="100%" alt="Featured Projects — vroot, fata-termux-toolkit, android-browser-mcp" />
+<!-- 4. Modern Neon Animated Repository Showcase -->
+<img src="./assets/featured-projects.svg" width="100%" alt="Featured Repositories — vroot, fata-termux-toolkit, android-browser-mcp" />
 
 <p>
-  <a href="https://github.com/fatakarim/vroot"><b><code>↗ vroot (v4.4.0)</code></b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/fatakarim/fata-termux-toolkit"><b><code>↗ fata-termux-toolkit (v3.0)</code></b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/fatakarim/android-browser-mcp"><b><code>↗ android-browser-mcp</code></b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/fatakarim/jarvis-whatsapp-ai"><b><code>↗ jarvis-whatsapp-ai</code></b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/fatakarim/fatakarim.github.io"><b><code>↗ fatakarim.github.io</code></b></a>
+  <a href="https://github.com/fatakarim/vroot"><img src="https://img.shields.io/badge/↗_vroot-v4.4.0-0B1120?style=flat-square&logo=linux&logoColor=22D3EE&labelColor=0B1120&color=0EA5E9" alt="vroot v4.4.0" /></a>
+  <a href="https://github.com/fatakarim/fata-termux-toolkit"><img src="https://img.shields.io/badge/↗_fata--termux--toolkit-v3.0-0B1120?style=flat-square&logo=python&logoColor=34D399&labelColor=0B1120&color=10B981" alt="fata-termux-toolkit" /></a>
+  <a href="https://github.com/fatakarim/android-browser-mcp"><img src="https://img.shields.io/badge/↗_android--browser--mcp-44_Tools-0B1120?style=flat-square&logo=nodedotjs&logoColor=A78BFA&labelColor=0B1120&color=7C3AED" alt="android-browser-mcp" /></a>
+  <a href="https://github.com/fatakarim/jarvis-whatsapp-ai"><img src="https://img.shields.io/badge/↗_jarvis--whatsapp--ai-Gemini_2.5-0B1120?style=flat-square&logo=whatsapp&logoColor=34D399&labelColor=0B1120&color=059669" alt="jarvis-whatsapp-ai" /></a>
+  <a href="https://github.com/fatakarim/fatakarim.github.io"><img src="https://img.shields.io/badge/↗_fatakarim.github.io-Portfolio_%26_DoH-0B1120?style=flat-square&logo=html5&logoColor=FB923C&labelColor=0B1120&color=EA580C" alt="fatakarim.github.io" /></a>
 </p>
+
+<!-- Animated Neon Divider -->
+<img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
 </div>
 
----
+### `// Tentang Aku`
 
-### Tentang Aku
-
-Halo, aku **Fata Fatikhul Karim** — mahasiswa **Universitas Jenderal Soedirman (UNSOED)** *(target lulus 2027)* asal Purbalingga. Aku fokus bikin **Linux/ARM64 container runtime** di **C & Assembly**, tooling **security & OCI** di **Python 3 / Node.js**, serta melakukan **audit keamanan web (OWASP Top 10)** secara bertanggung jawab ([HackerOne `@zeonmaltius`](https://hackerone.com/zeonmaltius) — **8 temuan**: 2 High, 4 Medium, 1 Low, 1 Info).
+Halo, aku **Fata Fatikhul Karim** — mahasiswa **Universitas Jenderal Soedirman (UNSOED)** *(target lulus 2027)* asal Purbalingga. Fokus utamaku ada di **Linux/ARM64 container runtime** (`C` & `Assembly`), tooling **security & OCI** (`Python 3` / `Node.js`), serta **audit keamanan web (OWASP Top 10)** secara bertanggung jawab ([HackerOne `@zeonmaltius`](https://hackerone.com/zeonmaltius) — **8 temuan**: 2 High, 4 Medium, 1 Low, 1 Info).
 
 <details>
 <summary><b>🎬 Lihat demo live <code>vroot v4.4.0</code> di Android non-root</b></summary>
@@ -85,6 +75,22 @@ Halo, aku **Fata Fatikhul Karim** — mahasiswa **Universitas Jenderal Soedirman
 
 ---
 
-<p align="center">
-  <sub>Terbuka untuk diskusi seputar <b>systems engineering</b>, <b>keamanan aplikasi</b>, atau kolaborasi open-source · <a href="mailto:fatafatikhul@gmail.com">fatafatikhul@gmail.com</a> · <img src="https://komarev.com/ghpvc/?username=fatakarim&label=views&color=6C63FF&style=flat-square" alt="views" height="14" /></sub>
+<!-- 5. Contact & Social Links — Bottom Section Only (No Repo Buttons Here) -->
+<div align="center">
+
+<p><sub>Terbuka untuk diskusi seputar <b>systems engineering</b>, <b>keamanan aplikasi</b>, atau kolaborasi open-source.</sub></p>
+
+<p>
+  <a href="https://fatakarim.github.io"><img src="https://img.shields.io/badge/Portfolio-fatakarim.github.io-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://fatakarim.github.io/Fata-Fatikhul-Karim-Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-10B981?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" /></a>
+  <a href="https://www.linkedin.com/in/fata-fatikhul-karim"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://hackerone.com/zeonmaltius"><img src="https://img.shields.io/badge/HackerOne-@zeonmaltius-494649?style=for-the-badge&logo=hackerone&logoColor=white" alt="HackerOne" /></a>
+  <a href="mailto:fatafatikhul@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
+
+<img src="https://komarev.com/ghpvc/?username=fatakarim&label=PROFILE%20VIEWS&color=22D3EE&style=flat-square" alt="Profile Views" />
+
+<br /><br />
+<img src="./assets/cyber-divider.svg" width="100%" alt="" />
+
+</div>
