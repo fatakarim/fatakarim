@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="74" viewBox="0 0 212 74">
+  <defs>
+    <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131f3a"/>
+      <stop offset="100%" stop-color="#0b1122"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .trun { stroke-dasharray: 70 494; animation: trun 4.4s linear 0.50s infinite; }
+    @keyframes trun { from { stroke-dashoffset: 564; } to { stroke-dashoffset: 0; } }
+  ]]></style>
+  <rect x="1" y="1" width="210" height="72" rx="12" fill="url(#lb)" stroke="#26334f" stroke-width="1.2"/>
+  <rect class="trun" x="1" y="1" width="210" height="72" rx="12" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="34" cy="37" r="19" fill="#0a332a" opacity="0.68" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.8"/>
+  <svg x="23" y="26" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</g></svg>
+  <text x="64" y="34" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9">Resume</text>
+  <text x="64" y="51" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#34d399">Direct ATS PDF</text>
+  <text x="198" y="22" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">↗</text>
+</svg>
