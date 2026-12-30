@@ -36,7 +36,9 @@
 
 <img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
-<!-- 4. Animated Cyber-Dino Arcade Footer -->
-<img src="./assets/cyber-dino.svg" width="100%" alt="Cyber-Dino Arcade — Animated Cyberpunk Dino Runner" />
+<!-- 4. Clickable Animated Cyber-Dino Arcade (opens playable HTML5 game) -->
+<a href="https://fatakarim.github.io/cyber-dino/">
+  <img src="./assets/cyber-dino.svg" width="100%" alt="Cyber-Dino Arcade — Click to Play!" />
+</a>
 
 </div>

@@ -334,19 +334,30 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
     <text x="306" y="38" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#94a3b8">NO INTERNET? <tspan fill="#f472b6" font-weight="700">NO PROBLEM.</tspan></text>
 
     <!-- Top-Right Retro Score & Play Pill -->
+    <!-- Top-Right Retro Score & Play Pill -->
     <g transform="translate(838, 20)">
       <rect width="238" height="28" rx="14" fill="#050814" fill-opacity="0.82" stroke="#f472b6" stroke-width="1.1" stroke-opacity="0.8"/>
       <text x="16" y="18" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#fbbf24">HI 00999</text>
       <line x1="94" y1="7" x2="94" y2="21" stroke="#334155" stroke-width="1"/>
-      <text class="blink-txt" x="165" y="18" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="800" fill="#22d3ee">ARCADE ON ●</text>
+      <text class="blink-txt" x="165" y="18" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="800" fill="#22d3ee">PLAY ▶</text>
+    </g>
+
+    <!-- Translucent Centered Play Triangle Button (animation keeps running behind it!) -->
+    <g transform="translate(550, 140)">
+      <circle r="44" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0.32">
+        <animate attributeName="r" values="36;54" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="35" fill="#050814" fill-opacity="0.46" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.72"/>
+      <path d="M -8 -14 L -8 14 L 16 0 Z" fill="#e0f2fe" fill-opacity="0.82" stroke="#22d3ee" stroke-width="1.2" stroke-linejoin="round"/>
     </g>
 
     <!-- Bottom Arcade Status Bar -->
     <g transform="translate(24, 246)">
       <text x="0" y="17" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" fill="#94a3b8">
-        <tspan fill="#34d399" font-weight="700">[SPACE / TAP]</tspan> JUMP   ·   <tspan fill="#22d3ee" font-weight="700">[↓]</tspan> DUCK   ·   <tspan fill="#f472b6" font-weight="700">[SYS]</tspan> CYBER MODE
+        <tspan fill="#34d399" font-weight="700">[SPACE / TAP]</tspan> JUMP   ·   <tspan fill="#22d3ee" font-weight="700">[↓]</tspan> DUCK   ·   <tspan fill="#f472b6" font-weight="700">[P]</tspan> PAUSE
       </text>
-      <text class="blink-txt" x="1052" y="17" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700" fill="#34d399">● ANIMATED DINO RUNNER</text>
+      <text class="blink-txt" x="1052" y="17" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700" fill="#34d399">CLICK ▶ TO PLAY FULL GAME ↗</text>
     </g>
 
     <!-- Angled Cyber HUD Corners -->
