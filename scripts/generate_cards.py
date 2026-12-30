@@ -9,7 +9,23 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "assets")
+ICON_DIR = os.path.join(ROOT, "scripts", "icons")
 os.makedirs(OUT_DIR, exist_ok=True)
+
+def load_icon_inner(filename, fill_color=None):
+    """Extract inner SVG markup from a 24x24 icon file, preserving gradients/masks."""
+    import re
+    path = os.path.join(ICON_DIR, filename)
+    raw = open(path, "r", encoding="utf-8").read()
+    # Remove XML decl / title / outer <svg ...> wrapper
+    raw = re.sub(r"<\?xml[^>]*\?>", "", raw)
+    raw = re.sub(r"<title>.*?</title>", "", raw, flags=re.S)
+    m = re.search(r"<svg[^>]*>(.*)</svg>", raw, flags=re.S)
+    inner = m.group(1) if m else ""
+    if fill_color:
+        # Inject fill directly onto simple path icons (keeps multi-color icons intact when None)
+        inner = re.sub(r"<path(?![^>]*fill=)", f'<path fill="{fill_color}"', inner)
+    return inner.strip()
 
 DATA_PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "gh_stats.json")
 with open(DATA_PATH, "r", encoding="utf-8") as fh:
@@ -180,27 +196,28 @@ with open(os.path.join(OUT_DIR, "stats-row.svg"), "w", encoding="utf-8") as fh:
 # 3. ANIMATED BENTO MIDDLE: TECH STACK + REAL HEATMAP (1100 x 222)
 # ---------------------------------------------------------------------------
 tech_items = [
-    ("Py", "Python", pct_of("Python"), "#38bdf8", "#0c4a6e"),
-    ("C", "C", pct_of("C"), "#818cf8", "#312e81"),
-    ("JS", "JavaScript", pct_of("JavaScript"), "#fbbf24", "#78350f"),
-    ("<>", "Web", pct_of("HTML", "CSS"), "#fb923c", "#7c2d12"),
-    ("++", "C++ / ASM", pct_of("C++", "Assembly"), "#34d399", "#064e3b"),
+    ("python.svg", "Python", pct_of("Python"), "#38bdf8", "#0c4a6e"),
+    ("c.svg", "C", pct_of("C"), "#818cf8", "#312e81"),
+    ("javascript.svg", "JavaScript", pct_of("JavaScript"), "#fbbf24", "#78350f"),
+    ("html5.svg", "Web", pct_of("HTML", "CSS"), "#fb923c", "#7c2d12"),
+    ("cplusplus.svg", "C++ / ASM", pct_of("C++", "Assembly"), "#34d399", "#064e3b"),
 ]
 
 tech_tiles_svg = []
 tw = 90
 tgap = 10.5
 tx0 = 28
-for i, (code, name, pct_val, accent, glow) in enumerate(tech_items):
+for i, (icon_file, name, pct_val, accent, glow) in enumerate(tech_items):
     x = tx0 + i * (tw + tgap)
     bar_w = max(8, min(68, int(round(68 * (pct_val / 55.0)))))
     dly = i * 0.14
+    icon_inner = load_icon_inner(icon_file, fill_color=accent)
     tech_tiles_svg.append(f"""
   <g transform="translate({x:.1f}, 64)">
     <rect width="{tw}" height="126" rx="11" fill="#121b31" stroke="#26334f" stroke-width="1"/>
     <rect class="tech-edge" style="animation-delay:{i*0.6:.2f}s" width="{tw}" height="126" rx="11" fill="none" stroke="{accent}" stroke-width="1.3"/>
-    <rect x="23" y="16" width="44" height="40" rx="10" fill="{glow}" opacity="0.6" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.75"/>
-    <text x="45" y="42" text-anchor="middle" font-family="{FONT_MONO}" font-size="16" font-weight="800" fill="{accent}">{html.escape(code)}</text>
+    <rect x="23" y="14" width="44" height="44" rx="11" fill="{glow}" opacity="0.58" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.78"/>
+    <svg x="33" y="24" width="24" height="24" viewBox="0 0 24 24">{icon_inner}</svg>
     <text x="45" y="79" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{TEXT_MAIN}">{html.escape(name)}</text>
     <text x="45" y="96" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{TEXT_MUTED}">{pct_val:.1f}%</text>
     <rect x="11" y="108" width="68" height="4.5" rx="2.25" fill="#1e293b"/>
@@ -567,17 +584,61 @@ with open(os.path.join(OUT_DIR, "connect-footer.svg"), "w", encoding="utf-8") as
     fh.write(connect_footer_svg)
 
 # ---------------------------------------------------------------------------
-# 7. FOCUS RADAR HUD + REAL RECENT ACTIVITY TERMINAL (1100 x 264)
+# 7. FOCUS RADAR HUD (100% DATA-DRIVEN) + REAL RECENT ACTIVITY TERMINAL
 # ---------------------------------------------------------------------------
+def compute_focus_scores():
+    """Derive 6 normalized scores (0.45..0.96) directly from real public GitHub data."""
+    code_repos = [r for r in repos if r.get("name") != "fatakarim"]
+    n_repos = max(1, len(code_repos))
+    now_dt = datetime.datetime.now(datetime.timezone.utc)
+
+    # Combine repo names, descriptions, and latest commit headlines
+    corpus = []
+    recent_active = 0
+    for r in code_repos:
+        nodes = (((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("nodes") or []
+        headline = nodes[0].get("messageHeadline", "") if nodes else ""
+        committed = nodes[0].get("committedDate", "") if nodes else r.get("pushedAt", "")
+        if committed:
+            try:
+                dt = datetime.datetime.fromisoformat(committed.replace("Z", "+00:00"))
+                if (now_dt - dt).days <= 60:
+                    recent_active += 1
+            except ValueError:
+                pass
+        corpus.append(f"{r.get('name','')} {r.get('description') or ''} {headline}".lower())
+
+    def hit_ratio(keywords):
+        hits = sum(1 for text in corpus if any(k in text for k in keywords))
+        return hits / n_repos
+
+    def clamp_score(raw):
+        return round(max(0.45, min(0.96, raw)), 2)
+
+    sys_lang = pct_of("C", "C++", "Assembly", "Shell") / 100.0
+    app_lang = pct_of("Python", "JavaScript", "HTML", "CSS") / 100.0
+    contrib_norm = min(1.0, total_contribs / 600.0)
+    active_norm = recent_active / n_repos
+
+    systems = clamp_score(0.45 + 0.34 * min(1.0, sys_lang / 0.45) + 0.17 * hit_ratio(["linux", "arm64", "container", "oci", "kernel", "vulkan", "seccomp"]))
+    appsec = clamp_score(0.45 + 0.33 * hit_ratio(["security", "appsec", "owasp", "audit", "cors", "cookie", "recon", "sandbox", "dns", "header"]) + 0.18 * contrib_norm)
+    ai_sec = clamp_score(0.42 + 0.34 * hit_ratio(["ai", "gemini", "llm", "mcp", "sandbox", "guardrail", "filter", "agent"]) + 0.16 * app_lang)
+    backend = clamp_score(0.45 + 0.25 * min(1.0, app_lang / 0.55) + 0.26 * hit_ratio(["api", "server", "daemon", "node", "python", "json-rpc", "portfolio", "bridge"]))
+    automation = clamp_score(0.45 + 0.34 * hit_ratio(["cli", "mcp", "adb", "cdp", "browser", "whatsapp", "bot", "action", "automation", "triage"]) + 0.17 * active_norm)
+    tooling = clamp_score(0.45 + 0.22 * min(1.0, len(code_repos) / 5.0) + 0.17 * contrib_norm + 0.12 * active_norm)
+
+    return [
+        ("Systems", systems, "#22d3ee"),
+        ("AppSec", appsec, "#34d399"),
+        ("AI Sec", ai_sec, "#a78bfa"),
+        ("Backend", backend, "#818cf8"),
+        ("Automation", automation, "#22d3ee"),
+        ("Tooling", tooling, "#34d399"),
+    ]
+
 rcx, rcy, rmax = 202, 140, 74
-axes = [
-    ("Systems", 0.90, "#22d3ee"),
-    ("AppSec", 0.88, "#34d399"),
-    ("AI Sec", 0.82, "#a78bfa"),
-    ("Backend", 0.84, "#818cf8"),
-    ("Automation", 0.86, "#22d3ee"),
-    ("Tooling", 0.90, "#34d399"),
-]
+axes = compute_focus_scores()
+print("Data-driven radar scores:", [(a[0], int(round(a[1] * 100))) for a in axes])
 
 def hex_pt(angle_deg, radius):
     rad = math.radians(angle_deg - 90)
@@ -614,7 +675,10 @@ for i, (lbl, val, col) in enumerate(axes):
         ly -= 1
     elif ang == 180:
         ly += 4
-    labels_svg.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{col}">{html.escape(lbl)}</text>')
+    labels_svg.append(
+        f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{col}">'
+        f'{html.escape(lbl)} <tspan fill="#94a3b8" font-size="9">{int(round(val*100))}%</tspan></text>'
+    )
 
 # Rotating radar sweep wedge path (45 deg slice)
 sx1, sy1 = hex_pt(0, rmax)
@@ -711,7 +775,7 @@ radar_activity_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" he
   <rect x="12" y="12" width="380" height="240" rx="14" fill="url(#raBg)" stroke="{BORDER}" stroke-width="1.2"/>
   <rect x="28" y="29" width="4" height="16" rx="2" fill="url(#polyStroke)"/>
   <text x="40" y="42" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">FOCUS RADAR</text>
-  <text x="376" y="42" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="#64748b">6-axis scan</text>
+  <text x="376" y="42" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="#34d399">● data-driven</text>
 
   {''.join(rings_svg)}
   {''.join(spokes_svg)}
@@ -761,5 +825,72 @@ radar_activity_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" he
 """
 with open(os.path.join(OUT_DIR, "radar-activity.svg"), "w", encoding="utf-8") as fh:
     fh.write(radar_activity_svg)
+
+# ---------------------------------------------------------------------------
+# 8. BUILT WITH // AI AGENTS PANEL (1100 x 146) — OFFICIAL REAL LOGOS
+# ---------------------------------------------------------------------------
+agents = [
+    ("antigravity.svg", "Antigravity", "Google · Agentic IDE & Orchestration", "PRIMARY AGENT", "#38bdf8", "#0c2d4a", None, 0.0),
+    ("opencode.svg", "OpenCode", "Open-Source · Terminal Coding Agent", "CLI HARNESS", "#34d399", "#0a332a", "#e2e8f0", 0.8),
+    ("zcode.svg", "ZCode", "Z.ai · Desktop AI Coding Harness", "DESKTOP AGENT", "#a78bfa", "#241942", "#e2e8f0", 1.6),
+]
+
+aw = 340
+agap = 16
+ax0 = 24
+agent_cards_svg = []
+for i, (icon_file, name, desc, badge, accent, glow, tint, dly) in enumerate(agents):
+    ax = ax0 + i * (aw + agap)
+    perim = 2 * (aw - 2) + 2 * 76
+    inner = load_icon_inner(icon_file, fill_color=tint)
+    bw = len(badge) * 6.2 + 14
+    agent_cards_svg.append(f"""
+  <g transform="translate({ax}, 54)">
+    <rect width="{aw}" height="76" rx="12" fill="#101a30" stroke="#24314e" stroke-width="1.1"/>
+    <rect class="ag-laser" style="animation-delay:{dly:.2f}s" width="{aw}" height="76" rx="12" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="0" y="18" width="3" height="40" rx="1.5" fill="{accent}">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.5s" begin="{dly:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="16" y="14" width="48" height="48" rx="12" fill="{glow}" opacity="0.72" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.7"/>
+    <svg x="26" y="24" width="28" height="28" viewBox="0 0 24 24">{inner}</svg>
+    <text x="78" y="34" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{TEXT_MAIN}">{html.escape(name)}</text>
+    <rect x="{aw - bw - 14:.1f}" y="20" width="{bw:.1f}" height="17" rx="8.5" fill="#091020" stroke="{accent}" stroke-width="0.9" stroke-opacity="0.75"/>
+    <text x="{aw - bw/2 - 14:.1f}" y="31.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="{accent}">{html.escape(badge)}</text>
+    <text x="78" y="54" font-family="{FONT_SANS}" font-size="10.8" fill="{TEXT_MUTED}">{html.escape(desc)}</text>
+  </g>""")
+
+ai_agents_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="146" viewBox="0 0 1100 146">
+  <defs>
+    <linearGradient id="agBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="agBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .ag-laser {{ stroke-dasharray: 90 740; animation: agRun 5.2s linear infinite; }}
+    .ag-rad {{ animation: agRad 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    @keyframes agRun {{ from {{ stroke-dashoffset: 830; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes agRad {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
+  ]]></style>
+  <rect width="1100" height="146" rx="16" fill="#060a14"/>
+  <rect x="12" y="10" width="1076" height="126" rx="14" fill="url(#agBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="28" y="25" width="4" height="16" rx="2" fill="url(#agBar)"/>
+  <text x="42" y="38" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">BUILT WITH  //  AI AGENTS</text>
+  <text x="266" y="38" font-family="{FONT_MONO}" font-size="10.2" fill="#64748b">·  daily coding workflow</text>
+  <g transform="translate(996, 25)">
+    <circle cx="8" cy="8" r="3.6" fill="#a78bfa"/>
+    <circle class="ag-rad" cx="8" cy="8" r="3.6" fill="none" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="19" y="12" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#a78bfa">3 ACTIVE</text>
+  </g>
+  {''.join(agent_cards_svg)}
+</svg>
+"""
+with open(os.path.join(OUT_DIR, "ai-agents.svg"), "w", encoding="utf-8") as fh:
+    fh.write(ai_agents_svg)
 
 print(f"Generated unified animated cyberpunk SVGs from {DATA_PATH} -> {OUT_DIR}")

@@ -11,12 +11,15 @@
 <!-- 3. Animated Tech Stack + Real 52-Week Contribution Heatmap -->
 <img src="./assets/bento-middle.svg" width="100%" alt="Tech Stack & Real Contribution Activity Heatmap" />
 
-<!-- 4. Focus Radar HUD + Real Recent Activity Terminal -->
+<!-- 4. Real Data-Driven Focus Radar HUD + Live Public Activity Terminal -->
 <img src="./assets/radar-activity.svg" width="100%" alt="Focus Radar & Recent Public GitHub Activity" />
+
+<!-- 5. Built With AI Agents — Official Logos -->
+<img src="./assets/ai-agents.svg" width="100%" alt="Built with AI Agents — Antigravity, OpenCode, ZCode" />
 
 <img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
-<!-- 5. ALL 5 Public Repositories — Animated Neon Clickable Cards (Zero Text Links Below) -->
+<!-- 6. ALL 5 Public Repositories — Animated Neon Clickable Cards (Zero Text Links Below) -->
 <img src="./assets/repos-header.svg" width="100%" alt="Public Repositories" />
 
 <p align="center">
