@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate animated cyberpunk GitHub profile SVG cards from real GitHub GraphQL JSON."""
+"""Generate unified animated cyberpunk GitHub profile SVGs from real GitHub GraphQL JSON."""
 import datetime
 import html
 import json
@@ -47,6 +47,21 @@ def pick_repo(name):
             return r
     return None
 
+def repo_metrics(repo_name, fallback_lang, fallback_pct):
+    r = pick_repo(repo_name)
+    if not r:
+        return 0, "", fallback_lang, fallback_pct
+    stars = int(r["stargazerCount"])
+    pushed = fmt_date(r.get("pushedAt", ""))
+    edges = r["languages"]["edges"]
+    tot = sum(int(e["size"]) for e in edges)
+    if edges and tot > 0:
+        lang = edges[0]["node"]["name"]
+        pct = int(round(int(edges[0]["size"]) * 100.0 / tot))
+    else:
+        lang, pct = fallback_lang, fallback_pct
+    return stars, pushed, lang, pct
+
 updated_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 FONT_SANS = "'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif"
@@ -55,6 +70,9 @@ BORDER = "#24304a"
 TEXT_MAIN = "#f1f5f9"
 TEXT_MUTED = "#94a3b8"
 TEXT_DIM = "#64748b"
+
+def short_lang(name):
+    return {"Python": "Py", "JavaScript": "JS", "TypeScript": "TS", "HTML": "HTML", "CSS": "CSS"}.get(name, name[:4])
 
 # ---------------------------------------------------------------------------
 # 1. ANIMATED CYBER DIVIDER (1100 x 18)
@@ -76,13 +94,10 @@ divider_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="18
   </defs>
   <style><![CDATA[
     .beam { animation: sweep 3.6s ease-in-out infinite; }
-    @keyframes sweep {
-      0% { transform: translateX(-260px); }
-      100% { transform: translateX(1160px); }
-    }
+    @keyframes sweep { 0% { transform: translateX(-260px); } 100% { transform: translateX(1160px); } }
   ]]></style>
   <line x1="20" y1="9" x2="1080" y2="9" stroke="#1e293b" stroke-width="1.5"/>
-  <line x1="60" y1="9" x2="1040" y2="9" stroke="url(#divGrad)" stroke-width="1.8" opacity="0.7"/>
+  <line x1="60" y1="9" x2="1040" y2="9" stroke="url(#divGrad)" stroke-width="1.8" opacity="0.72"/>
   <rect class="beam" x="0" y="7.5" width="220" height="3" rx="1.5" fill="url(#pulseBeam)"/>
   <circle cx="550" cy="9" r="3" fill="#22d3ee">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
@@ -116,14 +131,11 @@ for i, (val, label, accent, glow_bg, glyph, bar_pct) in enumerate(stats_items):
     <rect width="{card_w}" height="96" rx="14" fill="url(#tileGrad)" stroke="{BORDER}" stroke-width="1.2"/>
     <rect class="card-laser" style="animation-delay:{laser_delay:.2f}s" width="{card_w}" height="96" rx="14" fill="none" stroke="{accent}" stroke-width="1.8"/>
     <rect x="20" y="0" width="{card_w - 40}" height="2.8" rx="1.4" fill="{accent}" opacity="0.9"/>
-
     <circle cx="42" cy="48" r="22" fill="{glow_bg}" opacity="0.55"/>
     <circle class="halo" style="animation-delay:{i*0.5:.2f}s" cx="42" cy="48" r="22" fill="none" stroke="{accent}" stroke-width="1.4"/>
     <text x="42" y="55" text-anchor="middle" font-family="{FONT_SANS}" font-size="18" fill="{accent}">{glyph}</text>
-
     <text x="80" y="46" font-family="{FONT_SANS}" font-size="30" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="-0.5">{html.escape(val)}</text>
     <text x="80" y="66" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{TEXT_MUTED}">{html.escape(label)}</text>
-
     <rect x="80" y="76" width="156" height="4" rx="2" fill="#1b2640"/>
     <rect x="80" y="76" width="{bar_w}" height="4" rx="2" fill="{accent}">
       <animate attributeName="width" from="0" to="{bar_w}" dur="1.1s" begin="{delay:.2f}s" fill="freeze"/>
@@ -142,35 +154,17 @@ stats_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="118
       <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="wrapClip">
-      <rect width="1100" height="118" rx="16"/>
-    </clipPath>
+    <clipPath id="wrapClip"><rect width="1100" height="118" rx="16"/></clipPath>
   </defs>
   <style><![CDATA[
     .stat-in {{ animation: fadeUp 0.65s ease-out both; }}
     .halo {{ animation: haloPulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
-    .card-laser {{
-      stroke-dasharray: 95 620;
-      animation: laserCard 4.6s linear infinite;
-      opacity: 0.85;
-    }}
+    .card-laser {{ stroke-dasharray: 95 620; animation: laserCard 4.6s linear infinite; opacity: 0.85; }}
     .sweep-x {{ animation: sweepX 6s linear infinite; }}
-    @keyframes fadeUp {{
-      from {{ opacity: 0; }}
-      to {{ opacity: 1; }}
-    }}
-    @keyframes haloPulse {{
-      0%, 100% {{ opacity: 0.45; transform: scale(1); }}
-      50% {{ opacity: 0.95; transform: scale(1.1); }}
-    }}
-    @keyframes laserCard {{
-      from {{ stroke-dashoffset: 715; }}
-      to {{ stroke-dashoffset: 0; }}
-    }}
-    @keyframes sweepX {{
-      0% {{ transform: translateX(-220px); }}
-      100% {{ transform: translateX(1180px); }}
-    }}
+    @keyframes fadeUp {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+    @keyframes haloPulse {{ 0%, 100% {{ opacity: 0.45; transform: scale(1); }} 50% {{ opacity: 0.95; transform: scale(1.1); }} }}
+    @keyframes laserCard {{ from {{ stroke-dashoffset: 715; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes sweepX {{ 0% {{ transform: translateX(-220px); }} 100% {{ transform: translateX(1180px); }} }}
   ]]></style>
   <g clip-path="url(#wrapClip)">
     <rect width="1100" height="118" rx="16" fill="#060a14"/>
@@ -216,7 +210,6 @@ for i, (code, name, pct_val, accent, glow) in enumerate(tech_items):
     </rect>
   </g>""")
 
-# Real 52-week contribution heatmap with wave glow animation
 use_weeks = weeks[-52:]
 cell = 7.4
 cgap = 2.2
@@ -224,26 +217,20 @@ gx0 = 571
 gy0 = 96
 
 def level_color(count):
-    if count <= 0:
-        return "#161f33"
-    if count <= 2:
-        return "#0e4429"
-    if count <= 5:
-        return "#006d32"
-    if count <= 10:
-        return "#26a641"
+    if count <= 0: return "#161f33"
+    if count <= 2: return "#0e4429"
+    if count <= 5: return "#006d32"
+    if count <= 10: return "#26a641"
     return "#39d353"
 
 cells_svg = []
 for wi, w in enumerate(use_weeks):
-    days = w["contributionDays"]
-    for di, d in enumerate(days):
+    for di, d in enumerate(w["contributionDays"]):
         cnt = int(d["contributionCount"])
         col = level_color(cnt)
         cx = gx0 + wi * (cell + cgap)
         cy = gy0 + di * (cell + cgap)
         if cnt > 0:
-            # Real wave shimmer on active contribution squares
             delay = ((wi + di) % 18) * 0.14
             cells_svg.append(
                 f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2" fill="{col}">'
@@ -282,41 +269,24 @@ bento_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="222
       <stop offset="50%" stop-color="#34d399" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="heatClip">
-      <rect x="568" y="92" width="504" height="74" rx="4"/>
-    </clipPath>
+    <clipPath id="heatClip"><rect x="568" y="92" width="504" height="74" rx="4"/></clipPath>
   </defs>
   <style><![CDATA[
-    .tech-edge {{
-      stroke-dasharray: 55 370;
-      animation: techLaser 4.8s linear infinite;
-      opacity: 0.72;
-    }}
+    .tech-edge {{ stroke-dasharray: 55 370; animation: techLaser 4.8s linear infinite; opacity: 0.72; }}
     .wave-bar {{ animation: heatSweep 5.2s linear infinite; }}
     .radar-sync {{ animation: radarSync 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
-    @keyframes techLaser {{
-      from {{ stroke-dashoffset: 425; }}
-      to {{ stroke-dashoffset: 0; }}
-    }}
-    @keyframes heatSweep {{
-      0% {{ transform: translateX(-120px); }}
-      100% {{ transform: translateX(560px); }}
-    }}
-    @keyframes radarSync {{
-      0% {{ transform: scale(1); opacity: 0.9; }}
-      100% {{ transform: scale(2.8); opacity: 0; }}
-    }}
+    @keyframes techLaser {{ from {{ stroke-dashoffset: 425; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes heatSweep {{ 0% {{ transform: translateX(-120px); }} 100% {{ transform: translateX(560px); }} }}
+    @keyframes radarSync {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
   ]]></style>
   <rect width="1100" height="222" rx="16" fill="#060a14"/>
 
-  <!-- Tech Stack Panel -->
   <rect x="12" y="12" width="524" height="198" rx="14" fill="url(#panelGrad)" stroke="{BORDER}" stroke-width="1.2"/>
   <rect x="28" y="30" width="4" height="16" rx="2" fill="#22d3ee"/>
   <text x="40" y="43" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">TECH STACK</text>
   <text x="520" y="43" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{TEXT_DIM}">real bytes · public repos</text>
   {''.join(tech_tiles_svg)}
 
-  <!-- Contribution Activity Panel -->
   <rect x="552" y="12" width="536" height="198" rx="14" fill="url(#panelGrad)" stroke="{BORDER}" stroke-width="1.2"/>
   <rect x="570" y="30" width="4" height="16" rx="2" fill="#34d399"/>
   <text x="582" y="43" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">CONTRIBUTION ACTIVITY</text>
@@ -328,12 +298,9 @@ bento_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="222
     <circle class="radar-sync" cx="8" cy="8" r="3.6" fill="none" stroke="#34d399" stroke-width="1.2"/>
     <text x="18" y="12" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#34d399">AUTO-SYNC</text>
   </g>
-
   {''.join(month_labels)}
   {''.join(cells_svg)}
-  <g clip-path="url(#heatClip)">
-    <rect class="wave-bar" x="568" y="92" width="90" height="74" fill="url(#heatWave)"/>
-  </g>
+  <g clip-path="url(#heatClip)"><rect class="wave-bar" x="568" y="92" width="90" height="74" fill="url(#heatWave)"/></g>
   {''.join(legend_svg)}
 </svg>
 """
@@ -341,147 +308,262 @@ with open(os.path.join(OUT_DIR, "bento-middle.svg"), "w", encoding="utf-8") as f
     fh.write(bento_svg)
 
 # ---------------------------------------------------------------------------
-# 4. ANIMATED NEON FEATURED PROJECTS (1100 x 214)
+# 4. REPOSITORY SECTION HEADER (1100 x 54)
 # ---------------------------------------------------------------------------
-def repo_metrics(repo_name, fallback_lang, fallback_pct):
-    r = pick_repo(repo_name)
-    if not r:
-        return 0, "", fallback_lang, fallback_pct
-    stars = int(r["stargazerCount"])
-    pushed = fmt_date(r.get("pushedAt", ""))
-    edges = r["languages"]["edges"]
-    tot = sum(int(e["size"]) for e in edges)
-    if edges and tot > 0:
-        lang = edges[0]["node"]["name"]
-        pct = int(round(int(edges[0]["size"]) * 100.0 / tot))
-    else:
-        lang, pct = fallback_lang, fallback_pct
-    return stars, pushed, lang, pct
-
-v_stars, v_date, v_lang, v_pct = repo_metrics("vroot", "Python", 53)
-f_stars, f_date, f_lang, f_pct = repo_metrics("fata-termux-toolkit", "Python", 100)
-m_stars, m_date, m_lang, m_pct = repo_metrics("android-browser-mcp", "JavaScript", 94)
-
-projects = [
-    {
-        "name": "vroot",
-        "tag": "v4.4.0",
-        "desc1": "Rootless ARM64 OCI container engine",
-        "desc2": "Zero-SIGSYS · Mini-CRIU v7 · Vulkan ICD",
-        "meta": f"★ {v_stars} · MPL-2.0 · {v_date or 'Active'}",
-        "pct": v_pct,
-        "lang": "Py" if v_lang == "Python" else v_lang[:4],
-        "accent": "#22d3ee",
-        "track": "#13293f",
-    },
-    {
-        "name": "fata-termux-toolkit",
-        "tag": "v3.0",
-        "desc1": "Zero-dep AppSec audit & recon CLI",
-        "desc2": "Headers · CORS · Passive OSINT · Action",
-        "meta": f"★ {f_stars} · MIT · {f_date or 'CI Pass'}",
-        "pct": f_pct,
-        "lang": "Py" if f_lang == "Python" else f_lang[:4],
-        "accent": "#34d399",
-        "track": "#102826",
-    },
-    {
-        "name": "android-browser-mcp",
-        "tag": "MCP",
-        "desc1": "Sandboxed ADB & Chromium bridge",
-        "desc2": "JSON-RPC 2.0 · 44 tools · execFile",
-        "meta": f"★ {m_stars} · MIT · {m_date or 'Node 20+'}",
-        "pct": m_pct,
-        "lang": "JS" if m_lang == "JavaScript" else m_lang[:4],
-        "accent": "#a78bfa",
-        "track": "#211b3b",
-    },
-]
-
-pw = 342
-pgap = 16
-px0 = 20
-r_ring = 29
-circ = 2 * math.pi * r_ring
-
-proj_cards = []
-for i, p in enumerate(projects):
-    x = px0 + i * (pw + pgap)
-    dash = circ * (p["pct"] / 100.0)
-    tag_w = len(p["tag"]) * 7.2 + 16
-    dly = i * 0.25
-    proj_cards.append(f"""
-  <g transform="translate({x}, 58)">
-    <rect width="{pw}" height="136" rx="12" fill="#111a30" stroke="#26334f" stroke-width="1.1"/>
-    <rect class="proj-laser" style="animation-delay:{i*1.2:.2f}s" width="{pw}" height="136" rx="12" fill="none" stroke="{p['accent']}" stroke-width="2"/>
-
-    <!-- Angled neon HUD corners -->
-    <path d="M 8 22 L 8 10 Q 8 8 10 8 L 22 8" fill="none" stroke="{p['accent']}" stroke-width="1.6" stroke-opacity="0.8"/>
-    <path d="M {pw-22} 128 L {pw-10} 128 Q {pw-8} 128 {pw-8} 126 L {pw-8} 114" fill="none" stroke="{p['accent']}" stroke-width="1.6" stroke-opacity="0.8"/>
-
-    <!-- Pulsing status bar on left edge -->
-    <rect x="0" y="26" width="3" height="84" rx="1.5" fill="{p['accent']}">
-      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="{dly:.2f}s" repeatCount="indefinite"/>
-    </rect>
-
-    <text x="18" y="36" font-family="{FONT_SANS}" font-size="15.5" font-weight="800" fill="{TEXT_MAIN}">{html.escape(p['name'])}</text>
-    <rect x="18" y="45" width="{tag_w:.1f}" height="18" rx="9" fill="{p['track']}" stroke="{p['accent']}" stroke-width="1" stroke-opacity="0.75"/>
-    <text x="{18 + tag_w/2:.1f}" y="57.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{p['accent']}">{html.escape(p['tag'])}</text>
-
-    <text x="18" y="84" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_MUTED}">{html.escape(p['desc1'])}</text>
-    <text x="18" y="101" font-family="{FONT_SANS}" font-size="10.5" fill="{TEXT_DIM}">{html.escape(p['desc2'])}</text>
-    <circle cx="22" cy="117" r="3" fill="{p['accent']}">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" begin="{dly:.2f}s" repeatCount="indefinite"/>
-    </circle>
-    <text x="31" y="121" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{p['accent']}">{html.escape(p['meta'])}</text>
-
-    <!-- Animated Neon Donut Ring -->
-    <g transform="translate({pw - 50}, 62)">
-      <circle r="{r_ring}" fill="none" stroke="{p['track']}" stroke-width="6.5"/>
-      <circle r="{r_ring}" fill="none" stroke="{p['accent']}" stroke-width="6.5" stroke-linecap="round"
-        stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90)">
-        <animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{dash:.1f} {circ:.1f}" dur="1.4s" begin="{dly:.2f}s" fill="freeze"/>
-      </circle>
-      <circle r="{r_ring + 7}" fill="none" stroke="{p['accent']}" stroke-width="0.9" stroke-dasharray="6 10" opacity="0.45">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
-      </circle>
-      <text y="3" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT_MAIN}">{p['pct']}%</text>
-      <text y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.8" font-weight="700" fill="{TEXT_DIM}">{html.escape(p['lang'])}</text>
-    </g>
-  </g>""")
-
-proj_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="214" viewBox="0 0 1100 214">
+repo_header_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="54" viewBox="0 0 1100 54">
   <defs>
-    <linearGradient id="wrapGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#11192e"/>
-      <stop offset="100%" stop-color="#0b1020"/>
-    </linearGradient>
-    <linearGradient id="headerBar" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="hGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#22d3ee"/>
       <stop offset="50%" stop-color="#818cf8"/>
       <stop offset="100%" stop-color="#34d399"/>
     </linearGradient>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
   </defs>
   <style><![CDATA[
-    .proj-laser {{
-      stroke-dasharray: 120 820;
-      animation: projLaser 5.6s linear infinite;
-      opacity: 0.9;
-    }}
-    @keyframes projLaser {{
-      from {{ stroke-dashoffset: 940; }}
-      to {{ stroke-dashoffset: 0; }}
-    }}
+    .h-radar {{ animation: hr 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .h-beam {{ animation: hb 4.2s linear infinite; }}
+    @keyframes hr {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
+    @keyframes hb {{ 0% {{ transform: translateX(-200px); }} 100% {{ transform: translateX(1180px); }} }}
   ]]></style>
-  <rect width="1100" height="214" rx="16" fill="#060a14"/>
-  <rect x="12" y="12" width="1076" height="190" rx="14" fill="url(#wrapGrad)" stroke="{BORDER}" stroke-width="1.2"/>
-  <rect x="28" y="29" width="4" height="16" rx="2" fill="url(#headerBar)"/>
-  <text x="40" y="42" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">FEATURED REPOSITORIES</text>
-  <text x="1072" y="42" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="#22d3ee">// neon showcase · click links below</text>
-  {''.join(proj_cards)}
+  <clipPath id="hc"><rect x="12" y="6" width="1076" height="42" rx="12"/></clipPath>
+  <g clip-path="url(#hc)">
+    <rect x="12" y="6" width="1076" height="42" rx="12" fill="url(#hBg)" stroke="{BORDER}" stroke-width="1.2"/>
+    <rect class="h-beam" x="0" y="6" width="160" height="42" fill="url(#hGrad)" opacity="0.09"/>
+  </g>
+  <rect x="12" y="6" width="1076" height="42" rx="12" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="28" y="19" width="4" height="16" rx="2" fill="url(#hGrad)"/>
+  <text x="42" y="32" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">PUBLIC REPOSITORIES</text>
+  <text x="234" y="32" font-family="{FONT_MONO}" font-size="10.5" fill="#64748b">·  5 active projects  ·  click any card</text>
+  <g transform="translate(990, 19)">
+    <circle cx="8" cy="8" r="3.6" fill="#22d3ee"/>
+    <circle class="h-radar" cx="8" cy="8" r="3.6" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="19" y="12" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#22d3ee">REAL DATA</text>
+  </g>
 </svg>
 """
-with open(os.path.join(OUT_DIR, "featured-projects.svg"), "w", encoding="utf-8") as fh:
-    fh.write(proj_svg)
+with open(os.path.join(OUT_DIR, "repos-header.svg"), "w", encoding="utf-8") as fh:
+    fh.write(repo_header_svg)
 
-print(f"Generated animated SVGs from {DATA_PATH} -> {OUT_DIR}")
+# ---------------------------------------------------------------------------
+# 5. INDIVIDUAL CLICKABLE ANIMATED NEON REPO CARDS (ALL 5 PUBLIC REPOS!)
+# ---------------------------------------------------------------------------
+def build_repo_card(filename, width, height, name, tag, desc1, desc2, meta, pct, lang_label, accent, track, delay=0.0):
+    r_ring = 30
+    circ = 2 * math.pi * r_ring
+    dash = circ * (pct / 100.0)
+    tag_w = len(tag) * 7.2 + 18
+    perim = 2 * (width - 2) + 2 * (height - 2)
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <defs>
+    <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131e38"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{accent}" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rc"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .edge-run {{
+      stroke-dasharray: 120 {perim - 120};
+      animation: runEdge 5.4s linear {delay:.2f}s infinite;
+    }}
+    .sheen-move {{
+      animation: sheenMove 6.4s ease-in-out {delay:.2f}s infinite;
+    }}
+    @keyframes runEdge {{ from {{ stroke-dashoffset: {perim}; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes sheenMove {{
+      0%, 100% {{ transform: translateX(-140px); }}
+      50% {{ transform: translateX({width + 60}px); }}
+    }}
+  ]]></style>
+  <g clip-path="url(#rc)">
+    <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="url(#cBg)"/>
+    <rect class="sheen-move" x="0" y="0" width="120" height="{height}" fill="url(#sheen)"/>
+  </g>
+  <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="none" stroke="#26334f" stroke-width="1.3"/>
+  <rect class="edge-run" x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Angled HUD Corners -->
+  <path d="M 10 24 L 10 12 Q 10 10 12 10 L 24 10" fill="none" stroke="{accent}" stroke-width="1.6" stroke-opacity="0.85"/>
+  <path d="M {width-24} {height-10} L {width-12} {height-10} Q {width-10} {height-10} {width-10} {height-12} L {width-10} {height-24}" fill="none" stroke="{accent}" stroke-width="1.6" stroke-opacity="0.85"/>
+
+  <!-- Pulsing Left Strip -->
+  <rect x="1" y="26" width="3.2" height="{height-52}" rx="1.6" fill="{accent}">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="2.5s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Content -->
+  <text x="20" y="38" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{TEXT_MAIN}">{html.escape(name)}</text>
+  <rect x="20" y="48" width="{tag_w:.1f}" height="19" rx="9.5" fill="{track}" stroke="{accent}" stroke-width="1" stroke-opacity="0.78"/>
+  <text x="{20 + tag_w/2:.1f}" y="61" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{accent}">{html.escape(tag)}</text>
+
+  <text x="20" y="90" font-family="{FONT_SANS}" font-size="12" fill="{TEXT_MUTED}">{html.escape(desc1)}</text>
+  <text x="20" y="108" font-family="{FONT_SANS}" font-size="10.8" fill="{TEXT_DIM}">{html.escape(desc2)}</text>
+
+  <circle cx="24" cy="{height-20}" r="3.2" fill="{accent}">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.9s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+  </circle>
+  <text x="34" y="{height-16}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{accent}">{html.escape(meta)}</text>
+  <text x="{width - 20}" y="{height-16}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="#64748b">OPEN ↗</text>
+
+  <!-- Animated Orbital Donut Ring -->
+  <g transform="translate({width - 54}, 66)">
+    <circle r="{r_ring}" fill="none" stroke="{track}" stroke-width="6.8"/>
+    <circle r="{r_ring}" fill="none" stroke="{accent}" stroke-width="6.8" stroke-linecap="round"
+      stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90)">
+      <animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{dash:.1f} {circ:.1f}" dur="1.3s" begin="{delay:.2f}s" fill="freeze"/>
+    </circle>
+    <circle r="{r_ring + 7.5}" fill="none" stroke="{accent}" stroke-width="1" stroke-dasharray="6 10" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <text y="3" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{TEXT_MAIN}">{pct}%</text>
+    <text y="16" text-anchor="middle" font-family="{FONT_SANS}" font-size="9" font-weight="700" fill="{TEXT_DIM}">{html.escape(lang_label)}</text>
+  </g>
+</svg>
+"""
+    with open(os.path.join(OUT_DIR, filename), "w", encoding="utf-8") as fh:
+        fh.write(svg)
+
+# Row 1: 3 cards (354 x 150 each)
+r1 = [
+    ("repo-vroot.svg", "vroot", "v4.4.0", "Rootless ARM64 OCI container engine", "Zero-SIGSYS · Mini-CRIU v7 · Vulkan ICD", "MPL-2.0", "#22d3ee", "#13293f", "Python", 53, 0.0),
+    ("repo-toolkit.svg", "fata-termux-toolkit", "v3.0", "Zero-dep AppSec audit & recon CLI", "Headers · CORS · Passive OSINT · Action", "MIT", "#34d399", "#102826", "Python", 100, 0.6),
+    ("repo-mcp.svg", "android-browser-mcp", "MCP", "Sandboxed ADB & Chromium bridge", "JSON-RPC 2.0 · 44 tools · execFile", "MIT", "#a78bfa", "#211b3b", "JavaScript", 94, 1.2),
+]
+for fn, rname, tag, d1, d2, lic, acc, trk, fl, fp, dly in r1:
+    st, dt, lg, pc = repo_metrics(rname, fl, fp)
+    build_repo_card(fn, 354, 150, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), acc, trk, dly)
+
+# Row 2: 2 wider cards (539 x 150 each) — all remaining public repos!
+r2 = [
+    ("repo-jarvis.svg", "jarvis-whatsapp-ai", "AI BOT", "WhatsApp 1:1 triage assistant (Gemini 2.5 Flash)", "Baileys multi-device · 0 LLM calls on groups · .env isolated", "MIT", "#f472b6", "#31162c", "JavaScript", 100, 0.9),
+    ("repo-portfolio.svg", "fatakarim.github.io", "WEB", "Engineering portfolio, RCA writeups & DNS analyzer", "Client-side Cloudflare DoH (SPF / DMARC / CAA) · RFC 9116", "LIVE", "#fb923c", "#301d12", "HTML", 66, 1.5),
+]
+for fn, rname, tag, d1, d2, lic, acc, trk, fl, fp, dly in r2:
+    st, dt, lg, pc = repo_metrics(rname, fl, fp)
+    build_repo_card(fn, 539, 150, rname, tag, d1, d2, f"★ {st} · {lic} · {dt or 'Active'}", pc, short_lang(lg), acc, trk, dly)
+
+# ---------------------------------------------------------------------------
+# 6. UNIFIED ANIMATED CONNECT HUB (Header + 5 Seamless Neon Tiles + Footer)
+# ---------------------------------------------------------------------------
+connect_header_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="82" viewBox="0 0 1100 82">
+  <defs>
+    <linearGradient id="chBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111932"/>
+      <stop offset="50%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#0d1b2a"/>
+    </linearGradient>
+    <linearGradient id="chGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee">
+        <animate attributeName="stop-color" values="#22d3ee;#818cf8;#34d399;#22d3ee" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#818cf8">
+        <animate attributeName="stop-color" values="#818cf8;#34d399;#22d3ee;#818cf8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#34d399">
+        <animate attributeName="stop-color" values="#34d399;#22d3ee;#818cf8;#34d399" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .cw1 {{ animation: eqw 1.5s ease-in-out 0.0s infinite; transform-box: fill-box; transform-origin: center; }}
+    .cw2 {{ animation: eqw 1.5s ease-in-out 0.25s infinite; transform-box: fill-box; transform-origin: center; }}
+    .cw3 {{ animation: eqw 1.5s ease-in-out 0.5s infinite; transform-box: fill-box; transform-origin: center; }}
+    .cw4 {{ animation: eqw 1.5s ease-in-out 0.75s infinite; transform-box: fill-box; transform-origin: center; }}
+    .c-rad {{ animation: crad 2.3s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    @keyframes eqw {{ 0%, 100% {{ transform: scaleY(0.35); }} 50% {{ transform: scaleY(1); }} }}
+    @keyframes crad {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
+  ]]></style>
+  <path d="M 12 82 L 12 22 Q 12 8 26 8 L 1074 8 Q 1088 8 1088 22 L 1088 82 Z" fill="url(#chBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="40" y="8" width="1020" height="2.8" rx="1.4" fill="url(#chGrad)"/>
+  <circle cx="44" cy="40" r="4" fill="#34d399"/>
+  <circle class="c-rad" cx="44" cy="40" r="4" fill="none" stroke="#34d399" stroke-width="1.3"/>
+  <text x="60" y="45" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="url(#chGrad)" letter-spacing="1.2">ESTABLISH LINK  //  TERHUBUNG</text>
+  <text x="60" y="65" font-family="{FONT_SANS}" font-size="12" fill="{TEXT_MUTED}">Terbuka untuk diskusi systems engineering, keamanan aplikasi, &amp; kolaborasi open-source.</text>
+  <g transform="translate(1018, 28)">
+    <rect class="cw1" x="0" y="0" width="4" height="28" rx="2" fill="#22d3ee"/>
+    <rect class="cw2" x="10" y="0" width="4" height="28" rx="2" fill="#818cf8"/>
+    <rect class="cw3" x="20" y="0" width="4" height="28" rx="2" fill="#34d399"/>
+    <rect class="cw4" x="30" y="0" width="4" height="28" rx="2" fill="#a78bfa"/>
+  </g>
+</svg>
+"""
+with open(os.path.join(OUT_DIR, "connect-header.svg"), "w", encoding="utf-8") as fh:
+    fh.write(connect_header_svg)
+
+def build_link_tile(filename, glyph, title, sub, accent, bg_glow, delay):
+    w, h = 212, 74
+    perim = 2 * (w - 2) + 2 * (h - 2)
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+  <defs>
+    <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131f3a"/>
+      <stop offset="100%" stop-color="#0b1122"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .trun {{ stroke-dasharray: 70 {perim - 70}; animation: trun 4.4s linear {delay:.2f}s infinite; }}
+    @keyframes trun {{ from {{ stroke-dashoffset: {perim}; }} to {{ stroke-dashoffset: 0; }} }}
+  ]]></style>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="url(#lb)" stroke="#26334f" stroke-width="1.2"/>
+  <rect class="trun" x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="34" cy="37" r="19" fill="{bg_glow}" opacity="0.6" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.8"/>
+  <text x="34" y="42" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{accent}">{html.escape(glyph)}</text>
+  <text x="64" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}">{html.escape(title)}</text>
+  <text x="64" y="51" font-family="{FONT_MONO}" font-size="9.5" fill="{accent}">{html.escape(sub)}</text>
+  <text x="{w-14}" y="22" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_DIM}">↗</text>
+</svg>
+"""
+    with open(os.path.join(OUT_DIR, filename), "w", encoding="utf-8") as fh:
+        fh.write(svg)
+
+link_tiles = [
+    ("link-portfolio.svg", "</>", "Portfolio", "fatakarim.github.io", "#818cf8", "#231e4d", 0.0),
+    ("link-resume.svg", "CV", "Resume", "Direct ATS PDF", "#34d399", "#0a332a", 0.5),
+    ("link-linkedin.svg", "in", "LinkedIn", "Fata Karim", "#22d3ee", "#0b3048", 1.0),
+    ("link-hackerone.svg", "H1", "HackerOne", "@zeonmaltius", "#c084fc", "#2e164a", 1.5),
+    ("link-email.svg", "@", "Email", "Say Hello", "#fb7185", "#3b1322", 2.0),
+]
+for args in link_tiles:
+    build_link_tile(*args)
+
+connect_footer_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="52" viewBox="0 0 1100 52">
+  <defs>
+    <linearGradient id="cfBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="50%" stop-color="#0f1830"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+    <linearGradient id="cfWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#34d399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .fbeam {{ animation: fb 4.2s ease-in-out infinite; }}
+    @keyframes fb {{ 0% {{ transform: translateX(-240px); }} 100% {{ transform: translateX(1160px); }} }}
+  ]]></style>
+  <clipPath id="cfc"><path d="M 12 0 L 1088 0 L 1088 36 Q 1088 50 1074 50 L 26 50 Q 12 50 12 36 Z"/></clipPath>
+  <g clip-path="url(#cfc)">
+    <path d="M 12 0 L 1088 0 L 1088 36 Q 1088 50 1074 50 L 26 50 Q 12 50 12 36 Z" fill="url(#cfBg)" stroke="{BORDER}" stroke-width="1.2"/>
+    <rect class="fbeam" x="0" y="45" width="220" height="5" fill="url(#cfWave)"/>
+  </g>
+  <path d="M 12 0 L 1088 0 L 1088 36 Q 1088 50 1074 50 L 26 50 Q 12 50 12 36 Z" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="40" y="47" width="1020" height="2.4" rx="1.2" fill="url(#cfWave)" opacity="0.85"/>
+  <text x="550" y="30" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_DIM}">PURBALINGGA, ID  ·  UNSOED 2027  ·  <tspan fill="#22d3ee">github.com/fatakarim</tspan>  ·  AUTO-SYNCED {html.escape(updated_utc)}</text>
+</svg>
+"""
+with open(os.path.join(OUT_DIR, "connect-footer.svg"), "w", encoding="utf-8") as fh:
+    fh.write(connect_footer_svg)
+
+print(f"Generated unified animated cyberpunk SVGs from {DATA_PATH} -> {OUT_DIR}")

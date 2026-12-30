@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="150" viewBox="0 0 354 150">
+  <defs>
+    <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131e38"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rc"><rect x="1" y="1" width="352" height="148" rx="14"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .edge-run {
+      stroke-dasharray: 120 880;
+      animation: runEdge 5.4s linear 0.00s infinite;
+    }
+    .sheen-move {
+      animation: sheenMove 6.4s ease-in-out 0.00s infinite;
+    }
+    @keyframes runEdge { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    @keyframes sheenMove {
+      0%, 100% { transform: translateX(-140px); }
+      50% { transform: translateX(414px); }
+    }
+  ]]></style>
+  <g clip-path="url(#rc)">
+    <rect x="1" y="1" width="352" height="148" rx="14" fill="url(#cBg)"/>
+    <rect class="sheen-move" x="0" y="0" width="120" height="150" fill="url(#sheen)"/>
+  </g>
+  <rect x="1" y="1" width="352" height="148" rx="14" fill="none" stroke="#26334f" stroke-width="1.3"/>
+  <rect class="edge-run" x="1" y="1" width="352" height="148" rx="14" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Angled HUD Corners -->
+  <path d="M 10 24 L 10 12 Q 10 10 12 10 L 24 10" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.85"/>
+  <path d="M 330 140 L 342 140 Q 344 140 344 138 L 344 126" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.85"/>
+
+  <!-- Pulsing Left Strip -->
+  <rect x="1" y="26" width="3.2" height="98" rx="1.6" fill="#22d3ee">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="2.5s" begin="0.00s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Content -->
+  <text x="20" y="38" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="16" font-weight="800" fill="#f1f5f9">vroot</text>
+  <rect x="20" y="48" width="61.2" height="19" rx="9.5" fill="#13293f" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.78"/>
+  <text x="50.6" y="61" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#22d3ee">v4.4.0</text>
+
+  <text x="20" y="90" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="12" fill="#94a3b8">Rootless ARM64 OCI container engine</text>
+  <text x="20" y="108" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="10.8" fill="#64748b">Zero-SIGSYS · Mini-CRIU v7 · Vulkan ICD</text>
+
+  <circle cx="24" cy="130" r="3.2" fill="#22d3ee">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.9s" begin="0.00s" repeatCount="indefinite"/>
+  </circle>
+  <text x="34" y="134" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" font-weight="600" fill="#22d3ee">★ 4 · MPL-2.0 · Dec 30</text>
+  <text x="334" y="134" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#64748b">OPEN ↗</text>
+
+  <!-- Animated Orbital Donut Ring -->
+  <g transform="translate(300, 66)">
+    <circle r="30" fill="none" stroke="#13293f" stroke-width="6.8"/>
+    <circle r="30" fill="none" stroke="#22d3ee" stroke-width="6.8" stroke-linecap="round"
+      stroke-dasharray="99.9 188.5" transform="rotate(-90)">
+      <animate attributeName="stroke-dasharray" from="0 188.5" to="99.9 188.5" dur="1.3s" begin="0.00s" fill="freeze"/>
+    </circle>
+    <circle r="37.5" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="6 10" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <text y="3" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="800" fill="#f1f5f9">53%</text>
+    <text y="16" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9" font-weight="700" fill="#64748b">Py</text>
+  </g>
+</svg>
