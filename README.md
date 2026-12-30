@@ -1,25 +1,11 @@
 <div align="center">
 
-<!-- 1. Extended Animated Cyberpunk Hero + Integrated Animated About Me -->
-<a href="https://fatakarim.github.io">
-  <img src="./assets/hero.svg" width="100%" alt="Fata Fatikhul Karim — Systems, Application Security & Backend Engineer | About Me" />
-</a>
-
-<!-- 2. Animated Real GitHub Stats Ribbon -->
-<img src="./assets/stats-row.svg" width="100%" alt="Real GitHub Stats — Stars, Contributions, Public Repos, Followers" />
-
-<!-- 3. Animated Tech Stack + Real 52-Week Contribution Heatmap -->
-<img src="./assets/bento-middle.svg" width="100%" alt="Tech Stack & Real Contribution Activity Heatmap" />
-
-<!-- 4. Real Data-Driven Focus Radar HUD + Live Public Activity Terminal -->
-<img src="./assets/radar-activity.svg" width="100%" alt="Focus Radar & Recent Public GitHub Activity" />
-
-<!-- 5. Built With AI Agents — Official Logos -->
-<img src="./assets/ai-agents.svg" width="100%" alt="Built with AI Agents — Antigravity, OpenCode, ZCode" />
+<!-- 1. Unified Animated Cyberpunk Dashboard (Hero + About Me + Real Stats + Tech Stack/Heatmap + Focus Radar/Activity + AI Agents) -->
+<img src="./assets/dashboard.svg" width="100%" alt="Fata Fatikhul Karim — Animated Cyberpunk GitHub Dashboard" />
 
 <img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
-<!-- 6. ALL 5 Public Repositories — Animated Neon Clickable Cards (Zero Text Links Below) -->
+<!-- 2. ALL 5 Public Repositories — Animated Neon Clickable Cards -->
 <img src="./assets/repos-header.svg" width="100%" alt="Public Repositories" />
 
 <p align="center">
@@ -35,7 +21,7 @@
 
 <img src="./assets/cyber-divider.svg" width="100%" alt="" />
 
-<!-- 5. Unified Animated Cyberpunk Connect Hub (Bottom Section Only) -->
+<!-- 3. Unified Animated Cyberpunk Connect Hub (Bottom Section Only) -->
 <img src="./assets/connect-header.svg" width="100%" alt="Establish Link // Terhubung" />
 
 <p align="center">
@@ -46,6 +32,6 @@
   <a href="mailto:fatafatikhul@gmail.com"><img src="./assets/link-email.svg" width="19%" alt="Email" /></a>
 </p>
 
-<img src="./assets/connect-footer.svg" width="100%" alt="Purbalingga, ID · UNSOED 2027 · github.com/fatakarim" />
+<img src="./assets/connect-footer.svg" width="100%" alt="Purbalingga, ID · UNSOED · github.com/fatakarim" />
 
 </div>

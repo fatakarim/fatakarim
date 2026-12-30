@@ -834,7 +834,7 @@ with open(os.path.join(OUT_DIR, "radar-activity.svg"), "w", encoding="utf-8") as
     fh.write(radar_activity_svg)
 
 # ---------------------------------------------------------------------------
-# 8. BUILT WITH // AI AGENTS PANEL (1100 x 146) — OFFICIAL REAL LOGOS
+# 8. BUILT WITH // AI AGENTS PANEL (1100 x 156) — OFFICIAL REAL LOGOS
 # ---------------------------------------------------------------------------
 agents = [
     ("antigravity.svg", "Antigravity", "Google · Agentic IDE & Orchestration", "PRIMARY AGENT", "#38bdf8", "#0c2d4a", None, 0.0),
@@ -866,7 +866,7 @@ for i, (icon_file, name, desc, badge, accent, glow, tint, dly) in enumerate(agen
     <text x="78" y="54" font-family="{FONT_SANS}" font-size="10.8" fill="{TEXT_MUTED}">{html.escape(desc)}</text>
   </g>""")
 
-ai_agents_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="146" viewBox="0 0 1100 146">
+ai_agents_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="156" viewBox="0 0 1100 156">
   <defs>
     <linearGradient id="agBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#11192e"/>
@@ -884,8 +884,8 @@ ai_agents_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height=
     @keyframes agRun {{ from {{ stroke-dashoffset: 830; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes agRad {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
   ]]></style>
-  <rect width="1100" height="146" rx="16" fill="#060a14"/>
-  <rect x="12" y="10" width="1076" height="126" rx="14" fill="url(#agBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect width="1100" height="156" rx="16" fill="#060a14"/>
+  <rect x="12" y="10" width="1076" height="136" rx="14" fill="url(#agBg)" stroke="{BORDER}" stroke-width="1.2"/>
   <rect x="28" y="25" width="4" height="16" rx="2" fill="url(#agBar)"/>
   <text x="42" y="38" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">BUILT WITH  //  AI AGENTS</text>
   <text x="266" y="38" font-family="{FONT_MONO}" font-size="10.2" fill="#64748b">·  daily coding workflow</text>
