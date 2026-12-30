@@ -12,7 +12,7 @@ OUT_DIR = os.path.join(ROOT, "assets")
 ICON_DIR = os.path.join(ROOT, "scripts", "icons")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-def load_icon_inner(filename, fill_color=None):
+def load_icon_inner(filename, fill_color=None, stroke_color=None):
     """Extract inner SVG markup from a 24x24 icon file, preserving gradients/masks."""
     import re
     path = os.path.join(ICON_DIR, filename)
@@ -22,7 +22,10 @@ def load_icon_inner(filename, fill_color=None):
     raw = re.sub(r"<title>.*?</title>", "", raw, flags=re.S)
     m = re.search(r"<svg[^>]*>(.*)</svg>", raw, flags=re.S)
     inner = m.group(1) if m else ""
-    if fill_color:
+    if stroke_color:
+        inner = inner.replace("currentColor", stroke_color)
+        inner = f'<g fill="none" stroke="{stroke_color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{inner}</g>'
+    elif fill_color:
         # Inject fill directly onto simple path icons (keeps multi-color icons intact when None)
         inner = re.sub(r"<path(?![^>]*fill=)", f'<path fill="{fill_color}"', inner)
     return inner.strip()
@@ -515,9 +518,13 @@ connect_header_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" he
 with open(os.path.join(OUT_DIR, "connect-header.svg"), "w", encoding="utf-8") as fh:
     fh.write(connect_header_svg)
 
-def build_link_tile(filename, glyph, title, sub, accent, bg_glow, delay):
+def build_link_tile(filename, icon_file, mode, title, sub, accent, bg_glow, delay):
     w, h = 212, 74
     perim = 2 * (w - 2) + 2 * (h - 2)
+    if mode == "stroke":
+        icon_inner = load_icon_inner(icon_file, stroke_color=accent)
+    else:
+        icon_inner = load_icon_inner(icon_file, fill_color=accent)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <defs>
     <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
@@ -531,8 +538,8 @@ def build_link_tile(filename, glyph, title, sub, accent, bg_glow, delay):
   ]]></style>
   <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="url(#lb)" stroke="#26334f" stroke-width="1.2"/>
   <rect class="trun" x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="34" cy="37" r="19" fill="{bg_glow}" opacity="0.6" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.8"/>
-  <text x="34" y="42" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{accent}">{html.escape(glyph)}</text>
+  <circle cx="34" cy="37" r="19" fill="{bg_glow}" opacity="0.68" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.8"/>
+  <svg x="23" y="26" width="22" height="22" viewBox="0 0 24 24">{icon_inner}</svg>
   <text x="64" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}">{html.escape(title)}</text>
   <text x="64" y="51" font-family="{FONT_MONO}" font-size="9.5" fill="{accent}">{html.escape(sub)}</text>
   <text x="{w-14}" y="22" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_DIM}">↗</text>
@@ -542,11 +549,11 @@ def build_link_tile(filename, glyph, title, sub, accent, bg_glow, delay):
         fh.write(svg)
 
 link_tiles = [
-    ("link-portfolio.svg", "</>", "Portfolio", "fatakarim.github.io", "#818cf8", "#231e4d", 0.0),
-    ("link-resume.svg", "CV", "Resume", "Direct ATS PDF", "#34d399", "#0a332a", 0.5),
-    ("link-linkedin.svg", "in", "LinkedIn", "Fata Karim", "#22d3ee", "#0b3048", 1.0),
-    ("link-hackerone.svg", "H1", "HackerOne", "@zeonmaltius", "#c084fc", "#2e164a", 1.5),
-    ("link-email.svg", "@", "Email", "Say Hello", "#fb7185", "#3b1322", 2.0),
+    ("link-portfolio.svg", "globe.svg", "stroke", "Portfolio", "fatakarim.github.io", "#818cf8", "#231e4d", 0.0),
+    ("link-resume.svg", "file-text.svg", "stroke", "Resume", "Direct ATS PDF", "#34d399", "#0a332a", 0.5),
+    ("link-linkedin.svg", "linkedin.svg", "fill", "LinkedIn", "Fata Karim", "#22d3ee", "#0b3048", 1.0),
+    ("link-hackerone.svg", "hackerone.svg", "fill", "HackerOne", "@zeonmaltius", "#c084fc", "#2e164a", 1.5),
+    ("link-email.svg", "gmail.svg", "fill", "Email", "Say Hello", "#fb7185", "#3b1322", 2.0),
 ]
 for args in link_tiles:
     build_link_tile(*args)
