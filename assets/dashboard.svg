@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1402" viewBox="0 0 1100 1402">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1676" viewBox="0 0 1100 1676">
   <defs>
-    <clipPath id="dashClip"><rect x="1" y="1" width="1098" height="1400" rx="20"/></clipPath>
+    <clipPath id="dashClip"><rect x="1" y="1" width="1098" height="1674" rx="20"/></clipPath>
     <linearGradient id="dashBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#040710"/>
       <stop offset="35%" stop-color="#070c1b"/>
@@ -119,6 +119,24 @@
     </linearGradient>
     <clipPath id="bm_heatClip"><rect x="568" y="92" width="504" height="74" rx="4"/></clipPath>
   
+    <!-- activity-analytics.svg -->
+
+    <linearGradient id="aa_aaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="aa_aaLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="48%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="aa_aaArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#818cf8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="aa_mixClip"><rect x="674" y="62" width="396" height="6.5" rx="3.25"/></clipPath>
+  
     <!-- radar-activity.svg -->
 
     <linearGradient id="ra_raBg" x1="0" y1="0" x2="1" y2="1">
@@ -163,9 +181,9 @@
   <style><![CDATA[
     .dash-neb { animation: dashNeb 7s ease-in-out infinite; }
     .dash-neb2 { animation: dashNeb 9s ease-in-out 2s infinite; }
-    .dash-laser { stroke-dasharray: 480 4516; animation: dashLaser 11s linear infinite; }
+    .dash-laser { stroke-dasharray: 480 5064; animation: dashLaser 11s linear infinite; }
     @keyframes dashNeb { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
-    @keyframes dashLaser { from { stroke-dashoffset: 4996; } to { stroke-dashoffset: 0; } }
+    @keyframes dashLaser { from { stroke-dashoffset: 5544; } to { stroke-dashoffset: 0; } }
 /* hero.svg */
 .hr_blink { animation: hr_blink 1.05s steps(2, start) infinite; }
     .hr_pulse-slow { animation: hr_pulseSlow 4.5s ease-in-out infinite; }
@@ -269,6 +287,17 @@
     @keyframes bm_techLaser { from { stroke-dashoffset: 425; } to { stroke-dashoffset: 0; } }
     @keyframes bm_heatSweep { 0% { transform: translateX(-120px); } 100% { transform: translateX(560px); } }
     @keyframes bm_radarSync { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+/* activity-analytics.svg */
+.aa_aa-line {
+      stroke-dasharray: 1181;
+      stroke-dashoffset: 0;
+      animation: aa_aaDraw 1.8s ease-out 0s 1;
+    }
+    .aa_aa-radar { animation: aa_aaRad 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .aa_aa-area { animation: aa_aaBreathe 4.5s ease-in-out infinite; }
+    @keyframes aa_aaDraw { from { stroke-dashoffset: 1181; } to { stroke-dashoffset: 0; } }
+    @keyframes aa_aaRad { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+    @keyframes aa_aaBreathe { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
 /* radar-activity.svg */
 .ra_v-pulse { animation: ra_vPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
     .ra_r-radar { animation: ra_rRadar 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -287,11 +316,11 @@
 
   <g clip-path="url(#dashClip)">
     <!-- Continuous Unified Cyberpunk Nebula & Grid Backdrop -->
-    <rect width="1100" height="1402" fill="url(#dashBg)"/>
-    <rect class="dash-neb" width="1100" height="1402" fill="url(#neb1)"/>
-    <rect class="dash-neb2" width="1100" height="1402" fill="url(#neb2)"/>
-    <rect class="dash-neb" width="1100" height="1402" fill="url(#neb3)"/>
-    <rect width="1100" height="1402" fill="url(#dashGrid)"/>
+    <rect width="1100" height="1676" fill="url(#dashBg)"/>
+    <rect class="dash-neb" width="1100" height="1676" fill="url(#neb1)"/>
+    <rect class="dash-neb2" width="1100" height="1676" fill="url(#neb2)"/>
+    <rect class="dash-neb" width="1100" height="1676" fill="url(#neb3)"/>
+    <rect width="1100" height="1676" fill="url(#dashGrid)"/>
     <circle cx="60" cy="760" r="1.8" fill="#22d3ee" opacity="0"><animate attributeName="cy" values="760;570" dur="13.0s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="13.0s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="210" cy="920" r="1.4" fill="#818cf8" opacity="0"><animate attributeName="cy" values="920;730" dur="14.5s" begin="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="14.5s" begin="2.1s" repeatCount="indefinite"/></circle><circle cx="380" cy="1140" r="1.9" fill="#34d399" opacity="0"><animate attributeName="cy" values="1140;950" dur="12.2s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="12.2s" begin="1.3s" repeatCount="indefinite"/></circle><circle cx="560" cy="810" r="1.5" fill="#22d3ee" opacity="0"><animate attributeName="cy" values="810;620" dur="15.0s" begin="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="15.0s" begin="3.4s" repeatCount="indefinite"/></circle><circle cx="740" cy="1080" r="1.7" fill="#a78bfa" opacity="0"><animate attributeName="cy" values="1080;890" dur="13.5s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="13.5s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="910" cy="960" r="1.6" fill="#34d399" opacity="0"><animate attributeName="cy" values="960;770" dur="14.0s" begin="2.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="14.0s" begin="2.7s" repeatCount="indefinite"/></circle><circle cx="1040" cy="1260" r="1.9" fill="#22d3ee" opacity="0"><animate attributeName="cy" values="1260;1070" dur="12.8s" begin="1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="12.8s" begin="1.9s" repeatCount="indefinite"/></circle><circle cx="140" cy="1280" r="1.4" fill="#818cf8" opacity="0"><animate attributeName="cy" values="1280;1090" dur="13.2s" begin="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="13.2s" begin="4.1s" repeatCount="indefinite"/></circle><circle cx="640" cy="1340" r="1.6" fill="#34d399" opacity="0"><animate attributeName="cy" values="1340;1150" dur="11.8s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="11.8s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="990" cy="710" r="1.5" fill="#a78bfa" opacity="0"><animate attributeName="cy" values="710;520" dur="14.2s" begin="3.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0.35;0" keyTimes="0;0.2;0.75;1" dur="14.2s" begin="3.0s" repeatCount="indefinite"/></circle>
 
     <!-- Stacked Unified Dashboard Panels -->
@@ -677,7 +706,7 @@
   <rect x="570" y="30" width="4" height="16" rx="2" fill="#34d399"/>
   <text x="582" y="43" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.9">CONTRIBUTION ACTIVITY</text>
   <text x="570" y="62" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11.5" fill="#94a3b8">534 contributions in the last year</text>
-  <text x="570" y="186" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">synced: 2026-12-30 19:55 UTC</text>
+  <text x="570" y="186" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">synced: 2026-12-30 20:02 UTC</text>
 
   <g transform="translate(998, 30)">
     <circle cx="8" cy="8" r="3.6" fill="#34d399"/>
@@ -690,8 +719,138 @@
   <text x="975" y="186" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.5" fill="#64748b">Less</text><rect x="1001" y="178" width="7.5" height="7.5" rx="2" fill="#161f33"/><rect x="1011" y="178" width="7.5" height="7.5" rx="2" fill="#0e4429"/><rect x="1021" y="178" width="7.5" height="7.5" rx="2" fill="#006d32"/><rect x="1031" y="178" width="7.5" height="7.5" rx="2" fill="#26a641"/><rect x="1041" y="178" width="7.5" height="7.5" rx="2" fill="#39d353"/><text x="1053" y="186" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.5" fill="#64748b">More</text>
 
   </g>
-  <!-- radar-activity.svg -->
+  <!-- activity-analytics.svg -->
   <g transform="translate(0, 960)">
+
+  
+  
+  
+
+  <!-- Left Panel: 30-Day Activity Pulse Graph -->
+  <rect x="12" y="12" width="628" height="244" rx="14" fill="url(#aa_aaBg)" stroke="#24304a" stroke-width="1.2"/>
+  <rect x="28" y="28" width="4" height="16" rx="2" fill="url(#aa_aaLine)"/>
+  <text x="40" y="41" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.9">ACTIVITY PULSE</text>
+  <text x="176" y="41" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b">·  last 30 days</text>
+  <g transform="translate(546, 29)">
+    <circle cx="8" cy="8" r="3.4" fill="#22d3ee"/>
+    <circle class="aa_aa-radar" cx="8" cy="8" r="3.4" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="18" y="11.5" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#22d3ee">REALTIME</text>
+  </g>
+
+  <line x1="54" y1="188.0" x2="616" y2="188.0" stroke="#1f2c47" stroke-width="1" stroke-dasharray="none"/><text x="46" y="191.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">0</text><line x1="54" y1="129.0" x2="616" y2="129.0" stroke="#1f2c47" stroke-width="1" stroke-dasharray="4 5"/><text x="46" y="132.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">30</text><line x1="54" y1="70.0" x2="616" y2="70.0" stroke="#1f2c47" stroke-width="1" stroke-dasharray="4 5"/><text x="46" y="73.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">60</text>
+  <line x1="54" y1="147.6" x2="616" y2="147.6" stroke="#34d399" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><text x="58" y="142.6" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.4" fill="#34d399" opacity="0.9">avg 20.5</text>
+  <path class="aa_aa-area" d="M 54.0 132.9 C 63.7 132.9, 63.7 136.9, 73.4 136.9 C 83.1 136.9, 83.1 184.1, 92.8 184.1 C 102.4 184.1, 102.4 188.0, 112.1 188.0 C 121.8 188.0, 121.8 188.0, 131.5 188.0 C 141.2 188.0, 141.2 136.9, 150.9 136.9 C 160.6 136.9, 160.6 156.5, 170.3 156.5 C 180.0 156.5, 180.0 152.6, 189.7 152.6 C 199.3 152.6, 199.3 117.2, 209.0 117.2 C 218.7 117.2, 218.7 160.5, 228.4 160.5 C 238.1 160.5, 238.1 188.0, 247.8 188.0 C 257.5 188.0, 257.5 188.0, 267.2 188.0 C 276.9 188.0, 276.9 160.5, 286.6 160.5 C 296.2 160.5, 296.2 73.9, 305.9 73.9 C 315.6 73.9, 315.6 178.2, 325.3 178.2 C 335.0 178.2, 335.0 168.3, 344.7 168.3 C 354.4 168.3, 354.4 182.1, 364.1 182.1 C 373.8 182.1, 373.8 188.0, 383.4 188.0 C 393.1 188.0, 393.1 146.7, 402.8 146.7 C 412.5 146.7, 412.5 188.0, 422.2 188.0 C 431.9 188.0, 431.9 160.5, 441.6 160.5 C 451.3 160.5, 451.3 160.5, 461.0 160.5 C 470.7 160.5, 470.7 186.0, 480.3 186.0 C 490.0 186.0, 490.0 136.9, 499.7 136.9 C 509.4 136.9, 509.4 107.4, 519.1 107.4 C 528.8 107.4, 528.8 140.8, 538.5 140.8 C 548.2 140.8, 548.2 158.5, 557.9 158.5 C 567.6 158.5, 567.6 119.2, 577.2 119.2 C 586.9 119.2, 586.9 138.8, 596.6 138.8 C 606.3 138.8, 606.3 188.0, 616.0 188.0 L 616.0 188.0 L 54.0 188.0 Z" fill="url(#aa_aaArea)"/>
+  <path class="aa_aa-line" d="M 54.0 132.9 C 63.7 132.9, 63.7 136.9, 73.4 136.9 C 83.1 136.9, 83.1 184.1, 92.8 184.1 C 102.4 184.1, 102.4 188.0, 112.1 188.0 C 121.8 188.0, 121.8 188.0, 131.5 188.0 C 141.2 188.0, 141.2 136.9, 150.9 136.9 C 160.6 136.9, 160.6 156.5, 170.3 156.5 C 180.0 156.5, 180.0 152.6, 189.7 152.6 C 199.3 152.6, 199.3 117.2, 209.0 117.2 C 218.7 117.2, 218.7 160.5, 228.4 160.5 C 238.1 160.5, 238.1 188.0, 247.8 188.0 C 257.5 188.0, 257.5 188.0, 267.2 188.0 C 276.9 188.0, 276.9 160.5, 286.6 160.5 C 296.2 160.5, 296.2 73.9, 305.9 73.9 C 315.6 73.9, 315.6 178.2, 325.3 178.2 C 335.0 178.2, 335.0 168.3, 344.7 168.3 C 354.4 168.3, 354.4 182.1, 364.1 182.1 C 373.8 182.1, 373.8 188.0, 383.4 188.0 C 393.1 188.0, 393.1 146.7, 402.8 146.7 C 412.5 146.7, 412.5 188.0, 422.2 188.0 C 431.9 188.0, 431.9 160.5, 441.6 160.5 C 451.3 160.5, 451.3 160.5, 461.0 160.5 C 470.7 160.5, 470.7 186.0, 480.3 186.0 C 490.0 186.0, 490.0 136.9, 499.7 136.9 C 509.4 136.9, 509.4 107.4, 519.1 107.4 C 528.8 107.4, 528.8 140.8, 538.5 140.8 C 548.2 140.8, 548.2 158.5, 557.9 158.5 C 567.6 158.5, 567.6 119.2, 577.2 119.2 C 586.9 119.2, 586.9 138.8, 596.6 138.8 C 606.3 138.8, 606.3 188.0, 616.0 188.0" fill="none" stroke="url(#aa_aaLine)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54.0" cy="132.9" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="73.4" cy="136.9" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="150.9" cy="136.9" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="209.0" cy="117.2" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="499.7" cy="136.9" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="519.1" cy="107.4" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="538.5" cy="140.8" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="577.2" cy="119.2" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/><circle cx="596.6" cy="138.8" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/>
+  
+    <circle cx="305.9" cy="73.9" r="4.5" fill="#22d3ee"/>
+    <circle class="aa_aa-radar" cx="305.9" cy="73.9" r="4.5" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
+    <g transform="translate(257.9, 48.9)">
+      <rect width="96" height="17" rx="8.5" fill="#081426" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.8"/>
+      <text x="48" y="11.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.4" font-weight="700" fill="#e0f2fe">PEAK 58 · Dec 15</text>
+    </g>
+  <text x="54.0" y="204" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.8" fill="#64748b">Dec 2</text><text x="247.8" y="204" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.8" fill="#64748b">Dec 12</text><text x="441.6" y="204" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.8" fill="#64748b">Dec 22</text><text x="616.0" y="204" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.8" fill="#64748b">Dec 31</text>
+  
+  <g transform="translate(28, 214)">
+    <rect width="141" height="28" rx="8" fill="#0d162a" stroke="#1e2d4a" stroke-width="1"/>
+    <circle cx="11" cy="14" r="2.8" fill="#34d399"/>
+    <text x="19" y="17.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.2" fill="#94a3b8">Current Streak</text>
+    <text x="132" y="17.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700" fill="#34d399">9d</text>
+  </g>
+  <g transform="translate(179, 214)">
+    <rect width="141" height="28" rx="8" fill="#0d162a" stroke="#1e2d4a" stroke-width="1"/>
+    <circle cx="11" cy="14" r="2.8" fill="#22d3ee"/>
+    <text x="19" y="17.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.2" fill="#94a3b8">Longest Streak</text>
+    <text x="132" y="17.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700" fill="#22d3ee">9d</text>
+  </g>
+  <g transform="translate(330, 214)">
+    <rect width="141" height="28" rx="8" fill="#0d162a" stroke="#1e2d4a" stroke-width="1"/>
+    <circle cx="11" cy="14" r="2.8" fill="#a78bfa"/>
+    <text x="19" y="17.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.2" fill="#94a3b8">Active Days</text>
+    <text x="132" y="17.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700" fill="#a78bfa">23/30</text>
+  </g>
+  <g transform="translate(481, 214)">
+    <rect width="141" height="28" rx="8" fill="#0d162a" stroke="#1e2d4a" stroke-width="1"/>
+    <circle cx="11" cy="14" r="2.8" fill="#818cf8"/>
+    <text x="19" y="17.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="9.2" fill="#94a3b8">30d Total</text>
+    <text x="132" y="17.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700" fill="#818cf8">472</text>
+  </g>
+
+  <!-- Right Panel: All GitHub Activity Breakdown -->
+  <rect x="656" y="12" width="432" height="244" rx="14" fill="url(#aa_aaBg)" stroke="#24304a" stroke-width="1.2"/>
+  <rect x="674" y="28" width="4" height="16" rx="2" fill="#a78bfa"/>
+  <text x="686" y="41" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.9">ACTIVITY MIX</text>
+  <text x="1070" y="41" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.8" fill="#a78bfa">534 yearly</text>
+
+  <!-- Stacked proportional summary bar -->
+  <rect x="674" y="62" width="396" height="6.5" rx="3.25" fill="#18233c"/>
+  <g clip-path="url(#aa_mixClip)"><rect x="674.00" y="62" width="208.56" height="6.5" fill="#22d3ee"/><rect x="882.56" y="62" width="32.72" height="6.5" fill="#34d399"/><rect x="915.28" y="62" width="27.94" height="6.5" fill="#a78bfa"/><rect x="943.23" y="62" width="5.45" height="6.5" fill="#818cf8"/><rect x="948.68" y="62" width="3.00" height="6.5" fill="#fbbf24"/><rect x="951.68" y="62" width="118.32" height="6.5" fill="#f472b6"/></g>
+
+  
+  <g transform="translate(674, 82.0)">
+    <circle cx="5" cy="9" r="3" fill="#22d3ee"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">Commits</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#22d3ee">
+      <animate attributeName="width" from="0" to="228" dur="1.15s" begin="0.00s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.15s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#22d3ee">306</text>
+  </g>
+  <g transform="translate(674, 108.5)">
+    <circle cx="5" cy="9" r="3" fill="#34d399"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">PRs Merged</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="36" height="8" rx="4" fill="#34d399">
+      <animate attributeName="width" from="0" to="36" dur="1.15s" begin="0.12s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.27s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#34d399">48</text>
+  </g>
+  <g transform="translate(674, 135.0)">
+    <circle cx="5" cy="9" r="3" fill="#a78bfa"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">PRs Opened</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="31" height="8" rx="4" fill="#a78bfa">
+      <animate attributeName="width" from="0" to="31" dur="1.15s" begin="0.24s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.39s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#a78bfa">41</text>
+  </g>
+  <g transform="translate(674, 161.5)">
+    <circle cx="5" cy="9" r="3" fill="#818cf8"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">Repos Created</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="6" height="8" rx="4" fill="#818cf8">
+      <animate attributeName="width" from="0" to="6" dur="1.15s" begin="0.36s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.51s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#818cf8">8</text>
+  </g>
+  <g transform="translate(674, 188.0)">
+    <circle cx="5" cy="9" r="3" fill="#fbbf24"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">Issues</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="6" height="8" rx="4" fill="#fbbf24">
+      <animate attributeName="width" from="0" to="6" dur="1.15s" begin="0.48s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.63s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#fbbf24">2</text>
+  </g>
+  <g transform="translate(674, 214.5)">
+    <circle cx="5" cy="9" r="3" fill="#f472b6"/>
+    <text x="15" y="12.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">Private Contrib</text>
+    <rect x="120" y="5" width="228" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="131" height="8" rx="4" fill="#f472b6">
+      <animate attributeName="width" from="0" to="131" dur="1.15s" begin="0.60s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="1.75s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#f472b6">176</text>
+  </g>
+
+  </g>
+  <!-- radar-activity.svg -->
+  <g transform="translate(0, 1234)">
 
   
   
@@ -789,12 +948,12 @@
   </g>
 
   <!-- Bottom terminal prompt -->
-  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-30 19:55 UTC</text>
+  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-30 20:02 UTC</text>
   <rect class="ra_r-blink" x="922" y="227" width="6.5" height="12.5" rx="1" fill="#22d3ee"/>
 
   </g>
   <!-- ai-agents.svg -->
-  <g transform="translate(0, 1230)">
+  <g transform="translate(0, 1504)">
 
   
   
@@ -853,6 +1012,6 @@
   </g>
 
   <!-- Unified Outer Frame + Traveling Laser Border -->
-  <rect x="1" y="1" width="1098" height="1400" rx="20" fill="none" stroke="#1e2a45" stroke-width="1.6"/>
-  <rect class="dash-laser" x="1" y="1" width="1098" height="1400" rx="20" fill="none" stroke="url(#dashBorder)" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="1" y="1" width="1098" height="1674" rx="20" fill="none" stroke="#1e2a45" stroke-width="1.6"/>
+  <rect class="dash-laser" x="1" y="1" width="1098" height="1674" rx="20" fill="none" stroke="url(#dashBorder)" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

@@ -12,11 +12,12 @@ SECTIONS = [
     ("hero.svg", "hr_", 10, 590, False),
     ("stats-row.svg", "st_", 608, 118, True),
     ("bento-middle.svg", "bm_", 732, 222, True),
-    ("radar-activity.svg", "ra_", 960, 264, True),
-    ("ai-agents.svg", "ag_", 1230, 156, True),
+    ("activity-analytics.svg", "aa_", 960, 268, True),
+    ("radar-activity.svg", "ra_", 1234, 264, True),
+    ("ai-agents.svg", "ag_", 1504, 156, True),
 ]
 CANVAS_W = 1100
-CANVAS_H = 1402
+CANVAS_H = 1676
 
 def namespace_svg(raw: str, prefix: str, strip_bg: bool):
     # Extract width/height/viewBox inner content

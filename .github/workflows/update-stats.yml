@@ -32,6 +32,7 @@ jobs:
               name
               login
               followers { totalCount }
+              pullRequests(states: MERGED) { totalCount }
               repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
                 totalCount
                 nodes {
@@ -60,6 +61,12 @@ jobs:
                 }
               }
               contributionsCollection {
+                totalCommitContributions
+                totalPullRequestContributions
+                totalPullRequestReviewContributions
+                totalIssueContributions
+                totalRepositoryContributions
+                restrictedContributionsCount
                 contributionCalendar {
                   totalContributions
                   weeks {

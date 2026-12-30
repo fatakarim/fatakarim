@@ -1000,4 +1000,261 @@ ai_agents_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height=
 with open(os.path.join(OUT_DIR, "ai-agents.svg"), "w", encoding="utf-8") as fh:
     fh.write(ai_agents_svg)
 
+# ---------------------------------------------------------------------------
+# 9. ACTIVITY PULSE (30-DAY LINE GRAPH) + GITHUB ACTIVITY BREAKDOWN (1100 x 268)
+# ---------------------------------------------------------------------------
+def build_activity_analytics():
+    cc = user.get("contributionsCollection", {})
+    commits_n = int(cc.get("totalCommitContributions", 0))
+    prs_opened = int(cc.get("totalPullRequestContributions", 0))
+    prs_merged = int((user.get("pullRequests") or {}).get("totalCount", 0))
+    reviews_n = int(cc.get("totalPullRequestReviewContributions", 0))
+    issues_n = int(cc.get("totalIssueContributions", 0))
+    repos_new = int(cc.get("totalRepositoryContributions", 0))
+    private_n = int(cc.get("restrictedContributionsCount", 0))
+
+    # Flatten calendar days and compute real streaks + last 30 days curve
+    all_days = [d for w in weeks for d in w.get("contributionDays", [])]
+    all_days.sort(key=lambda d: d.get("date", ""))
+
+    longest_streak = 0
+    run_s = 0
+    for d in all_days:
+        if int(d.get("contributionCount", 0)) > 0:
+            run_s += 1
+            if run_s > longest_streak:
+                longest_streak = run_s
+        else:
+            run_s = 0
+
+    # Current streak (allow today to be 0 if day just started)
+    cur_streak = 0
+    check_days = list(reversed(all_days))
+    if check_days and int(check_days[0].get("contributionCount", 0)) == 0:
+        check_days = check_days[1:]
+    for d in check_days:
+        if int(d.get("contributionCount", 0)) > 0:
+            cur_streak += 1
+        else:
+            break
+
+    last30 = all_days[-30:] if len(all_days) >= 30 else all_days
+    counts = [int(d.get("contributionCount", 0)) for d in last30]
+    n_pts = max(1, len(counts))
+    max_c = max(counts) if counts else 1
+    y_ceil = max(10, int(math.ceil(max_c / 10.0) * 10))
+    active30 = sum(1 for c in counts if c > 0)
+    avg30 = (sum(counts) / active30) if active30 else 0.0
+
+    # Chart geometry inside left panel (x=12..640, w=628, h=244)
+    gx0, gy0, gw, gh = 54, 70, 562, 118
+    pts = []
+    for i, c in enumerate(counts):
+        px = gx0 + (i / max(1, n_pts - 1)) * gw
+        py = gy0 + gh - (c / y_ceil) * gh
+        pts.append((px, py, c, last30[i].get("date", "")))
+
+    # Smooth horizontal cubic Bezier spline clamped inside [gy0, gy0+gh]
+    def smooth_path(p_list):
+        if not p_list:
+            return ""
+        d_parts = [f"M {p_list[0][0]:.1f} {p_list[0][1]:.1f}"]
+        for i in range(len(p_list) - 1):
+            x1, y1 = p_list[i][0], p_list[i][1]
+            x2, y2 = p_list[i + 1][0], p_list[i + 1][1]
+            cx = (x1 + x2) / 2.0
+            d_parts.append(f"C {cx:.1f} {y1:.1f}, {cx:.1f} {y2:.1f}, {x2:.1f} {y2:.1f}")
+        return " ".join(d_parts)
+
+    line_d = smooth_path(pts)
+    area_d = f"{line_d} L {pts[-1][0]:.1f} {gy0 + gh:.1f} L {pts[0][0]:.1f} {gy0 + gh:.1f} Z" if pts else ""
+
+    # Estimate path length for stroke-draw animation
+    est_len = sum(math.hypot(pts[i+1][0] - pts[i][0], pts[i+1][1] - pts[i][1]) for i in range(len(pts)-1)) + 80
+
+    # Horizontal grid lines & Y ticks
+    grid_svg = []
+    for frac in (0.0, 0.5, 1.0):
+        gy = gy0 + gh - frac * gh
+        val = int(round(frac * y_ceil))
+        grid_svg.append(f'<line x1="{gx0}" y1="{gy:.1f}" x2="{gx0 + gw}" y2="{gy:.1f}" stroke="#1f2c47" stroke-width="1" stroke-dasharray="{"none" if frac==0 else "4 5"}"/>')
+        grid_svg.append(f'<text x="{gx0 - 8}" y="{gy + 3.5:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_DIM}">{val}</text>')
+
+    # X-axis date ticks (start, mid1, mid2, end)
+    tick_idxs = sorted({0, n_pts // 3, (2 * n_pts) // 3, n_pts - 1})
+    xticks_svg = []
+    for ti in tick_idxs:
+        if ti < len(pts):
+            xticks_svg.append(
+                f'<text x="{pts[ti][0]:.1f}" y="{gy0 + gh + 16}" text-anchor="{"start" if ti==0 else ("end" if ti==n_pts-1 else "middle")}" '
+                f'font-family="{FONT_MONO}" font-size="8.8" fill="{TEXT_DIM}">{html.escape(fmt_date(pts[ti][3]))}</text>'
+            )
+
+    # Average dashed line
+    avg_y = gy0 + gh - (avg30 / y_ceil) * gh
+    avg_svg = (
+        f'<line x1="{gx0}" y1="{avg_y:.1f}" x2="{gx0 + gw}" y2="{avg_y:.1f}" stroke="#34d399" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>'
+        f'<text x="{gx0 + 4}" y="{avg_y - 5:.1f}" text-anchor="start" font-family="{FONT_MONO}" font-size="8.4" fill="#34d399" opacity="0.9">avg {avg30:.1f}</text>'
+    )
+
+    # Highlight peak point with pulsing radar & pill label
+    peak = max(pts, key=lambda p: p[2]) if pts else (gx0, gy0 + gh, 0, "")
+    peak_lbl = f"PEAK {peak[2]} · {fmt_date(peak[3])}"
+    peak_x = max(gx0 + 52, min(gx0 + gw - 52, peak[0]))
+    peak_y = max(gy0 - 2, peak[1])
+    peak_svg = ""
+    if peak[2] > 0:
+        peak_svg = f"""
+    <circle cx="{peak[0]:.1f}" cy="{peak[1]:.1f}" r="4.5" fill="#22d3ee"/>
+    <circle class="aa-radar" cx="{peak[0]:.1f}" cy="{peak[1]:.1f}" r="4.5" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
+    <g transform="translate({peak_x - 48:.1f}, {peak_y - 25:.1f})">
+      <rect width="96" height="17" rx="8.5" fill="#081426" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.8"/>
+      <text x="48" y="11.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" fill="#e0f2fe">{html.escape(peak_lbl)}</text>
+    </g>"""
+
+    # Subtle glowing dots on active days >= 40% of peak
+    dots_svg = []
+    thresh = max(1, peak[2] * 0.4)
+    for px, py, c, _ in pts:
+        if c >= thresh and (px, py) != (peak[0], peak[1]):
+            dots_svg.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.8" fill="#818cf8" stroke="#0b1020" stroke-width="1"/>')
+
+    # Bottom summary chips inside left panel
+    chips = [
+        ("Current Streak", f"{cur_streak}d", "#34d399"),
+        ("Longest Streak", f"{longest_streak}d", "#22d3ee"),
+        ("Active Days", f"{active30}/30", "#a78bfa"),
+        ("30d Total", f"{sum(counts):,}", "#818cf8"),
+    ]
+    chip_w = 141
+    chip_gap = 10
+    chips_svg = []
+    for i, (cl, cv, ccol) in enumerate(chips):
+        cx = 28 + i * (chip_w + chip_gap)
+        chips_svg.append(f"""
+  <g transform="translate({cx}, 214)">
+    <rect width="{chip_w}" height="28" rx="8" fill="#0d162a" stroke="#1e2d4a" stroke-width="1"/>
+    <circle cx="11" cy="14" r="2.8" fill="{ccol}"/>
+    <text x="19" y="17.5" font-family="{FONT_SANS}" font-size="9.2" fill="{TEXT_MUTED}">{html.escape(cl)}</text>
+    <text x="{chip_w - 9}" y="17.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{ccol}">{html.escape(cv)}</text>
+  </g>""")
+
+    # Right panel: ALL GitHub Activity Breakdown bars (x=656..1088, w=432)
+    act_items = [
+        ("Commits", commits_n, "#22d3ee"),
+        ("PRs Merged", prs_merged, "#34d399"),
+        ("PRs Opened", prs_opened, "#a78bfa"),
+        ("Repos Created", repos_new, "#818cf8"),
+        ("Issues", issues_n, "#fbbf24"),
+    ]
+    if private_n > 0:
+        act_items.append(("Private Contrib", private_n, "#f472b6"))
+    else:
+        act_items.append(("PR Reviews", reviews_n, "#f472b6"))
+
+    bar_ref = max([v for _, v, _ in act_items] + [1])
+    total_act_sum = sum(v for _, v, _ in act_items) or 1
+    mix_x, mix_y, mix_w, mix_h = 674, 62, 396, 6.5
+    mix_segs = []
+    mx = 0.0
+    for i, (_, val, col) in enumerate(act_items):
+        if val <= 0:
+            continue
+        mw = mix_w * (val / total_act_sum)
+        mw = max(3.0, mw)
+        if mx + mw > mix_w:
+            mw = max(0.0, mix_w - mx)
+        mix_segs.append(f'<rect x="{mix_x + mx:.2f}" y="{mix_y}" width="{mw:.2f}" height="{mix_h}" fill="{col}"/>')
+        mx += mw
+
+    bars_svg = []
+    for i, (lbl, val, col) in enumerate(act_items):
+        by = 82 + i * 26.5
+        bw_track = 228
+        bw_fill = int(round(bw_track * (val / bar_ref))) if val > 0 else 0
+        if val > 0:
+            bw_fill = max(6, bw_fill)
+        dly = i * 0.12
+        bars_svg.append(f"""
+  <g transform="translate(674, {by:.1f})">
+    <circle cx="5" cy="9" r="3" fill="{col}"/>
+    <text x="15" y="12.5" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="#e2e8f0">{html.escape(lbl)}</text>
+    <rect x="120" y="5" width="{bw_track}" height="8" rx="4" fill="#18233c"/>
+    <rect x="120" y="5" width="{bw_fill}" height="8" rx="4" fill="{col}">
+      <animate attributeName="width" from="0" to="{bw_fill}" dur="1.15s" begin="{dly:.2f}s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="2.8s" begin="{dly+1.15:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <text x="396" y="12.5" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{col}">{val:,}</text>
+  </g>""")
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="268" viewBox="0 0 1100 268">
+  <defs>
+    <linearGradient id="aaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="aaLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="48%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="aaArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#818cf8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="mixClip"><rect x="{mix_x}" y="{mix_y}" width="{mix_w}" height="{mix_h}" rx="3.25"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .aa-line {{
+      stroke-dasharray: {est_len:.0f};
+      stroke-dashoffset: 0;
+      animation: aaDraw 1.8s ease-out 0s 1;
+    }}
+    .aa-radar {{ animation: aaRad 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .aa-area {{ animation: aaBreathe 4.5s ease-in-out infinite; }}
+    @keyframes aaDraw {{ from {{ stroke-dashoffset: {est_len:.0f}; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes aaRad {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
+    @keyframes aaBreathe {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
+  ]]></style>
+  <rect width="1100" height="268" rx="16" fill="#060a14"/>
+
+  <!-- Left Panel: 30-Day Activity Pulse Graph -->
+  <rect x="12" y="12" width="628" height="244" rx="14" fill="url(#aaBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="28" y="28" width="4" height="16" rx="2" fill="url(#aaLine)"/>
+  <text x="40" y="41" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">ACTIVITY PULSE</text>
+  <text x="176" y="41" font-family="{FONT_MONO}" font-size="10.2" fill="#64748b">·  last 30 days</text>
+  <g transform="translate(546, 29)">
+    <circle cx="8" cy="8" r="3.4" fill="#22d3ee"/>
+    <circle class="aa-radar" cx="8" cy="8" r="3.4" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="18" y="11.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#22d3ee">REALTIME</text>
+  </g>
+
+  {''.join(grid_svg)}
+  {avg_svg}
+  <path class="aa-area" d="{area_d}" fill="url(#aaArea)"/>
+  <path class="aa-line" d="{line_d}" fill="none" stroke="url(#aaLine)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  {''.join(dots_svg)}
+  {peak_svg}
+  {''.join(xticks_svg)}
+  {''.join(chips_svg)}
+
+  <!-- Right Panel: All GitHub Activity Breakdown -->
+  <rect x="656" y="12" width="432" height="244" rx="14" fill="url(#aaBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="674" y="28" width="4" height="16" rx="2" fill="#a78bfa"/>
+  <text x="686" y="41" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">ACTIVITY MIX</text>
+  <text x="1070" y="41" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="#a78bfa">{total_contribs:,} yearly</text>
+
+  <!-- Stacked proportional summary bar -->
+  <rect x="{mix_x}" y="{mix_y}" width="{mix_w}" height="{mix_h}" rx="3.25" fill="#18233c"/>
+  <g clip-path="url(#mixClip)">{''.join(mix_segs)}</g>
+
+  {''.join(bars_svg)}
+</svg>
+"""
+    with open(os.path.join(OUT_DIR, "activity-analytics.svg"), "w", encoding="utf-8") as fh:
+        fh.write(svg)
+
+build_activity_analytics()
+
 print(f"Generated unified animated cyberpunk SVGs from {DATA_PATH} -> {OUT_DIR}")
