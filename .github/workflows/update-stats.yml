@@ -44,6 +44,19 @@ jobs:
                   languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
                     edges { size node { name color } }
                   }
+                  defaultBranchRef {
+                    target {
+                      ... on Commit {
+                        history(first: 1) {
+                          nodes {
+                            messageHeadline
+                            committedDate
+                            abbreviatedOid
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
               contributionsCollection {

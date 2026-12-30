@@ -566,4 +566,200 @@ connect_footer_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" he
 with open(os.path.join(OUT_DIR, "connect-footer.svg"), "w", encoding="utf-8") as fh:
     fh.write(connect_footer_svg)
 
+# ---------------------------------------------------------------------------
+# 7. FOCUS RADAR HUD + REAL RECENT ACTIVITY TERMINAL (1100 x 264)
+# ---------------------------------------------------------------------------
+rcx, rcy, rmax = 202, 140, 74
+axes = [
+    ("Systems", 0.90, "#22d3ee"),
+    ("AppSec", 0.88, "#34d399"),
+    ("AI Sec", 0.82, "#a78bfa"),
+    ("Backend", 0.84, "#818cf8"),
+    ("Automation", 0.86, "#22d3ee"),
+    ("Tooling", 0.90, "#34d399"),
+]
+
+def hex_pt(angle_deg, radius):
+    rad = math.radians(angle_deg - 90)
+    return rcx + radius * math.cos(rad), rcy + radius * math.sin(rad)
+
+rings_svg = []
+for frac in (0.33, 0.66, 1.0):
+    pts = " ".join(f"{hex_pt(i * 60, rmax * frac)[0]:.1f},{hex_pt(i * 60, rmax * frac)[1]:.1f}" for i in range(6))
+    rings_svg.append(f'<polygon points="{pts}" fill="none" stroke="#23314f" stroke-width="1"/>')
+
+spokes_svg = []
+labels_svg = []
+poly_pts = []
+dots_svg = []
+for i, (lbl, val, col) in enumerate(axes):
+    ang = i * 60
+    ox, oy = hex_pt(ang, rmax)
+    spokes_svg.append(f'<line x1="{rcx}" y1="{rcy}" x2="{ox:.1f}" y2="{oy:.1f}" stroke="#23314f" stroke-width="1"/>')
+    vx, vy = hex_pt(ang, rmax * val)
+    poly_pts.append(f"{vx:.1f},{vy:.1f}")
+    dots_svg.append(
+        f'<circle cx="{vx:.1f}" cy="{vy:.1f}" r="4" fill="{col}"/>'
+        f'<circle class="v-pulse" style="animation-delay:{i*0.35:.2f}s" cx="{vx:.1f}" cy="{vy:.1f}" r="4" fill="none" stroke="{col}" stroke-width="1.3"/>'
+    )
+    lx, ly = hex_pt(ang, rmax + 20)
+    anchor = "middle"
+    if ang in (60, 120):
+        anchor = "start"
+        lx -= 4
+    elif ang in (240, 300):
+        anchor = "end"
+        lx += 4
+    if ang == 0:
+        ly -= 1
+    elif ang == 180:
+        ly += 4
+    labels_svg.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{col}">{html.escape(lbl)}</text>')
+
+# Rotating radar sweep wedge path (45 deg slice)
+sx1, sy1 = hex_pt(0, rmax)
+sx2, sy2 = hex_pt(42, rmax)
+sweep_path = f"M {rcx} {rcy} L {sx1:.1f} {sy1:.1f} A {rmax} {rmax} 0 0 1 {sx2:.1f} {sy2:.1f} Z"
+
+# Real latest commit per distinct public non-fork repo (skip profile repo itself)
+repo_colors = {
+    "vroot": "#22d3ee",
+    "fata-termux-toolkit": "#34d399",
+    "android-browser-mcp": "#a78bfa",
+    "jarvis-whatsapp-ai": "#f472b6",
+    "fatakarim.github.io": "#fb923c",
+}
+commit_rows = []
+for r in repos:
+    rn = r.get("name", "")
+    if rn == "fatakarim":
+        continue
+    nodes = (((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("nodes") or []
+    if nodes:
+        n = nodes[0]
+        commit_rows.append((n.get("committedDate", ""), rn, n.get("abbreviatedOid", "")[:7], n.get("messageHeadline", "")))
+commit_rows.sort(reverse=True)
+commit_rows = commit_rows[:4]
+
+def trunc(s, n):
+    s = " ".join(str(s).split())
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+act_rows_svg = []
+for i, (dt_iso, rname, oid, msg) in enumerate(commit_rows):
+    ry = 62 + i * 40
+    col = repo_colors.get(rname, "#22d3ee")
+    short_r = trunc(rname, 19)
+    rw = max(58, len(short_r) * 6.5 + 16)
+    max_msg = max(24, int((390 - rw) / 6.1) + 14)
+    clean_msg = trunc(msg, max_msg)
+    date_lbl = fmt_date(dt_iso)
+    row_bg = "#0f1830" if i % 2 == 0 else "#0c1427"
+    act_rows_svg.append(f"""
+  <g transform="translate(426, {ry})">
+    <rect width="644" height="33" rx="8" fill="{row_bg}" stroke="#1f2d4a" stroke-width="1"/>
+    <rect x="0" y="7" width="3" height="19" rx="1.5" fill="{col}">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.4s" begin="{i*0.4:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="7.5" width="{rw:.1f}" height="18" rx="9" fill="#091020" stroke="{col}" stroke-width="0.9" stroke-opacity="0.75"/>
+    <text x="{12 + rw/2:.1f}" y="20" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{col}">{html.escape(short_r)}</text>
+    <text x="{22 + rw:.1f}" y="20.5" font-family="{FONT_MONO}" font-size="9.5" fill="#64748b">{html.escape(oid)}</text>
+    <text x="{78 + rw:.1f}" y="20.5" font-family="{FONT_SANS}" font-size="11" fill="#e2e8f0">{html.escape(clean_msg)}</text>
+    <text x="630" y="20.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="#94a3b8">{html.escape(date_lbl)}</text>
+  </g>""")
+
+radar_activity_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="264" viewBox="0 0 1100 264">
+  <defs>
+    <linearGradient id="raBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11192e"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="polyFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="polyStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="termScan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="termClip"><rect x="408" y="46" width="680" height="176"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .v-pulse {{ animation: vPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .r-radar {{ animation: rRadar 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .r-blink {{ animation: rBlink 1.05s steps(2, start) infinite; }}
+    .t-scan {{ animation: tScan 5.2s linear infinite; }}
+    @keyframes vPulse {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.6); opacity: 0; }} }}
+    @keyframes rRadar {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(2.8); opacity: 0; }} }}
+    @keyframes rBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes tScan {{ 0% {{ transform: translateY(-40px); }} 100% {{ transform: translateY(200px); }} }}
+  ]]></style>
+  <rect width="1100" height="264" rx="16" fill="#060a14"/>
+
+  <!-- Left Panel: FOCUS RADAR HUD -->
+  <rect x="12" y="12" width="380" height="240" rx="14" fill="url(#raBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="28" y="29" width="4" height="16" rx="2" fill="url(#polyStroke)"/>
+  <text x="40" y="42" font-family="{FONT_SANS}" font-size="13.5" font-weight="800" fill="{TEXT_MAIN}" letter-spacing="0.9">FOCUS RADAR</text>
+  <text x="376" y="42" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="#64748b">6-axis scan</text>
+
+  {''.join(rings_svg)}
+  {''.join(spokes_svg)}
+
+  <!-- Rotating radar sweep wedge -->
+  <g>
+    <path d="{sweep_path}" fill="url(#sweepGrad)"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 {rcx} {rcy}" to="360 {rcx} {rcy}" dur="6.5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Breathing focus polygon -->
+  <polygon points="{' '.join(poly_pts)}" fill="url(#polyFill)" stroke="url(#polyStroke)" stroke-width="2">
+    <animate attributeName="opacity" values="0.78;1;0.78" dur="3.4s" repeatCount="indefinite"/>
+  </polygon>
+  <circle cx="{rcx}" cy="{rcy}" r="2.8" fill="#22d3ee"/>
+  {''.join(dots_svg)}
+  {''.join(labels_svg)}
+
+  <!-- Right Panel: RECENT ACTIVITY TERMINAL -->
+  <rect x="408" y="12" width="680" height="240" rx="14" fill="url(#raBg)" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="408" y="12" width="680" height="36" rx="14" fill="#080e1c" fill-opacity="0.9"/>
+  <rect x="408" y="34" width="680" height="14" fill="#080e1c" fill-opacity="0.9"/>
+  <line x1="408" y1="48" x2="1088" y2="48" stroke="#1e293b" stroke-width="1"/>
+
+  <circle cx="428" cy="30" r="4.5" fill="#fb7185" opacity="0.9"/>
+  <circle cx="443" cy="30" r="4.5" fill="#fbbf24" opacity="0.9"/>
+  <circle cx="458" cy="30" r="4.5" fill="#34d399" opacity="0.9"/>
+  <text x="476" y="34" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" fill="{TEXT_MAIN}">git log</text>
+  <text x="530" y="34" font-family="{FONT_MONO}" font-size="11.2" fill="#22d3ee">--public --latest</text>
+
+  <g transform="translate(1002, 22)">
+    <circle cx="8" cy="8" r="3.6" fill="#34d399"/>
+    <circle class="r-radar" cx="8" cy="8" r="3.6" fill="none" stroke="#34d399" stroke-width="1.2"/>
+    <text x="18" y="12" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#34d399">LIVE FEED</text>
+  </g>
+
+  <g clip-path="url(#termClip)">
+    <rect class="t-scan" x="408" y="48" width="680" height="36" fill="url(#termScan)"/>
+  </g>
+
+  {''.join(act_rows_svg)}
+
+  <!-- Bottom terminal prompt -->
+  <text x="428" y="238" font-family="{FONT_MONO}" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · {html.escape(updated_utc)}</text>
+  <rect class="r-blink" x="922" y="227" width="6.5" height="12.5" rx="1" fill="#22d3ee"/>
+</svg>
+"""
+with open(os.path.join(OUT_DIR, "radar-activity.svg"), "w", encoding="utf-8") as fh:
+    fh.write(radar_activity_svg)
+
 print(f"Generated unified animated cyberpunk SVGs from {DATA_PATH} -> {OUT_DIR}")
