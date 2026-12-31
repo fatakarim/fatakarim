@@ -53,12 +53,12 @@
   </g>
 
   <!-- Breathing focus polygon -->
-  <polygon points="202.0,80.1 257.8,107.8 252.0,168.9 202.0,207.3 145.0,172.9 141.8,105.2" fill="url(#polyFill)" stroke="url(#polyStroke)" stroke-width="2">
+  <polygon points="202.0,80.1 258.4,107.4 252.0,168.9 202.0,207.3 145.0,172.9 141.1,104.8" fill="url(#polyFill)" stroke="url(#polyStroke)" stroke-width="2">
     <animate attributeName="opacity" values="0.78;1;0.78" dur="3.4s" repeatCount="indefinite"/>
   </polygon>
   <circle cx="202" cy="140" r="2.8" fill="#22d3ee"/>
-  <circle cx="202.0" cy="80.1" r="4" fill="#22d3ee"/><circle class="v-pulse" style="animation-delay:0.00s" cx="202.0" cy="80.1" r="4" fill="none" stroke="#22d3ee" stroke-width="1.3"/><circle cx="257.8" cy="107.8" r="4" fill="#34d399"/><circle class="v-pulse" style="animation-delay:0.35s" cx="257.8" cy="107.8" r="4" fill="none" stroke="#34d399" stroke-width="1.3"/><circle cx="252.0" cy="168.9" r="4" fill="#a78bfa"/><circle class="v-pulse" style="animation-delay:0.70s" cx="252.0" cy="168.9" r="4" fill="none" stroke="#a78bfa" stroke-width="1.3"/><circle cx="202.0" cy="207.3" r="4" fill="#818cf8"/><circle class="v-pulse" style="animation-delay:1.05s" cx="202.0" cy="207.3" r="4" fill="none" stroke="#818cf8" stroke-width="1.3"/><circle cx="145.0" cy="172.9" r="4" fill="#22d3ee"/><circle class="v-pulse" style="animation-delay:1.40s" cx="145.0" cy="172.9" r="4" fill="none" stroke="#22d3ee" stroke-width="1.3"/><circle cx="141.8" cy="105.2" r="4" fill="#34d399"/><circle class="v-pulse" style="animation-delay:1.75s" cx="141.8" cy="105.2" r="4" fill="none" stroke="#34d399" stroke-width="1.3"/>
-  <text x="202.0" y="45.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#22d3ee">Systems <tspan fill="#94a3b8" font-size="9">81%</tspan></text><text x="279.4" y="93.0" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#34d399">AppSec <tspan fill="#94a3b8" font-size="9">87%</tspan></text><text x="279.4" y="187.0" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#a78bfa">AI Sec <tspan fill="#94a3b8" font-size="9">78%</tspan></text><text x="202.0" y="238.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#818cf8">Backend <tspan fill="#94a3b8" font-size="9">91%</tspan></text><text x="124.6" y="187.0" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#22d3ee">Automation <tspan fill="#94a3b8" font-size="9">89%</tspan></text><text x="124.6" y="93.0" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#34d399">Tooling <tspan fill="#94a3b8" font-size="9">94%</tspan></text>
+  <circle cx="202.0" cy="80.1" r="4" fill="#22d3ee"/><circle class="v-pulse" style="animation-delay:0.00s" cx="202.0" cy="80.1" r="4" fill="none" stroke="#22d3ee" stroke-width="1.3"/><circle cx="258.4" cy="107.4" r="4" fill="#34d399"/><circle class="v-pulse" style="animation-delay:0.35s" cx="258.4" cy="107.4" r="4" fill="none" stroke="#34d399" stroke-width="1.3"/><circle cx="252.0" cy="168.9" r="4" fill="#a78bfa"/><circle class="v-pulse" style="animation-delay:0.70s" cx="252.0" cy="168.9" r="4" fill="none" stroke="#a78bfa" stroke-width="1.3"/><circle cx="202.0" cy="207.3" r="4" fill="#818cf8"/><circle class="v-pulse" style="animation-delay:1.05s" cx="202.0" cy="207.3" r="4" fill="none" stroke="#818cf8" stroke-width="1.3"/><circle cx="145.0" cy="172.9" r="4" fill="#22d3ee"/><circle class="v-pulse" style="animation-delay:1.40s" cx="145.0" cy="172.9" r="4" fill="none" stroke="#22d3ee" stroke-width="1.3"/><circle cx="141.1" cy="104.8" r="4" fill="#34d399"/><circle class="v-pulse" style="animation-delay:1.75s" cx="141.1" cy="104.8" r="4" fill="none" stroke="#34d399" stroke-width="1.3"/>
+  <text x="202.0" y="45.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#22d3ee">Systems <tspan fill="#94a3b8" font-size="9">81%</tspan></text><text x="279.4" y="93.0" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#34d399">AppSec <tspan fill="#94a3b8" font-size="9">88%</tspan></text><text x="279.4" y="187.0" text-anchor="start" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#a78bfa">AI Sec <tspan fill="#94a3b8" font-size="9">78%</tspan></text><text x="202.0" y="238.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#818cf8">Backend <tspan fill="#94a3b8" font-size="9">91%</tspan></text><text x="124.6" y="187.0" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#22d3ee">Automation <tspan fill="#94a3b8" font-size="9">89%</tspan></text><text x="124.6" y="93.0" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#34d399">Tooling <tspan fill="#94a3b8" font-size="9">95%</tspan></text>
 
   <!-- Right Panel: RECENT ACTIVITY TERMINAL -->
   <rect x="408" y="12" width="680" height="240" rx="14" fill="url(#raBg)" stroke="#24304a" stroke-width="1.2"/>
@@ -90,9 +90,9 @@
     </rect>
     <rect x="12" y="7.5" width="139.5" height="18" rx="9" fill="#091020" stroke="#fb923c" stroke-width="0.9" stroke-opacity="0.75"/>
     <text x="81.8" y="20" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fb923c">fatakarim.github.io</text>
-    <text x="161.5" y="20.5" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#64748b">22e8c1e</text>
-    <text x="217.5" y="20.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" fill="#e2e8f0">style(arcade): remove backdrop blur from play overlay …</text>
-    <text x="630" y="20.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="#94a3b8">Dec 30</text>
+    <text x="161.5" y="20.5" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#64748b">6fa172d</text>
+    <text x="217.5" y="20.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" fill="#e2e8f0">fix(pages): add .nojekyll to serve /.well-known/securi…</text>
+    <text x="630" y="20.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="#94a3b8">Dec 31</text>
   </g>
   <g transform="translate(426, 102)">
     <rect width="644" height="33" rx="8" fill="#0c1427" stroke="#1f2d4a" stroke-width="1"/>
@@ -101,9 +101,9 @@
     </rect>
     <rect x="12" y="7.5" width="58.0" height="18" rx="9" fill="#091020" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.75"/>
     <text x="41.0" y="20" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#22d3ee">vroot</text>
-    <text x="80.0" y="20.5" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#64748b">b99c846</text>
-    <text x="136.0" y="20.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" fill="#e2e8f0">Merge pull request #53 from fatakarim/fix/v440-pyflakes-cleanup</text>
-    <text x="630" y="20.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="#94a3b8">Dec 30</text>
+    <text x="80.0" y="20.5" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#64748b">190fff4</text>
+    <text x="136.0" y="20.5" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11" fill="#e2e8f0">Merge pull request #59 from fatakarim/chore/ci-and-duckontainer-ban…</text>
+    <text x="630" y="20.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="#94a3b8">Dec 31</text>
   </g>
   <g transform="translate(426, 142)">
     <rect width="644" height="33" rx="8" fill="#0f1830" stroke="#1f2d4a" stroke-width="1"/>
@@ -129,6 +129,6 @@
   </g>
 
   <!-- Bottom terminal prompt -->
-  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-31 06:43 UTC</text>
+  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2026-12-31 19:57 UTC</text>
   <rect class="r-blink" x="922" y="227" width="6.5" height="12.5" rx="1" fill="#22d3ee"/>
 </svg>
