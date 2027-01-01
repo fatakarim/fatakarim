@@ -613,11 +613,11 @@
     <circle cx="42" cy="48" r="22" fill="#4c1d95" opacity="0.55"/>
     <circle class="st_halo" style="animation-delay:1.50s" cx="42" cy="48" r="22" fill="none" stroke="#c084fc" stroke-width="1.4"/>
     <text x="42" y="55" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="18" fill="#c084fc">●</text>
-    <text x="80" y="46" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="30" font-weight="800" fill="#f1f5f9" letter-spacing="-0.5">8</text>
+    <text x="80" y="46" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="30" font-weight="800" fill="#f1f5f9" letter-spacing="-0.5">7</text>
     <text x="80" y="66" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#94a3b8">Followers</text>
     <rect x="80" y="76" width="156" height="4" rx="2" fill="#1b2640"/>
-    <rect x="80" y="76" width="100" height="4" rx="2" fill="#c084fc">
-      <animate attributeName="width" from="0" to="100" dur="1.1s" begin="0.48s" fill="freeze"/>
+    <rect x="80" y="76" width="87" height="4" rx="2" fill="#c084fc">
+      <animate attributeName="width" from="0" to="87" dur="1.1s" begin="0.48s" fill="freeze"/>
       <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" begin="1.58s" repeatCount="indefinite"/>
     </rect>
   </g>
@@ -706,7 +706,7 @@
   <rect x="570" y="30" width="4" height="16" rx="2" fill="#34d399"/>
   <text x="582" y="43" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.9">CONTRIBUTION ACTIVITY</text>
   <text x="570" y="62" font-family="'DejaVu Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="11.5" fill="#94a3b8">561 contributions in the last year</text>
-  <text x="570" y="186" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">synced: 2027-01-01 07:10 UTC</text>
+  <text x="570" y="186" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#64748b">synced: 2027-01-01 19:59 UTC</text>
 
   <g transform="translate(998, 30)">
     <circle cx="8" cy="8" r="3.6" fill="#34d399"/>
@@ -948,7 +948,7 @@
   </g>
 
   <!-- Bottom terminal prompt -->
-  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2027-01-01 07:10 UTC</text>
+  <text x="428" y="238" font-family="'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.2" fill="#64748b"><tspan fill="#34d399">fatakarim@github</tspan>:<tspan fill="#22d3ee">~</tspan>$ auto-sync active · public repos only · 2027-01-01 19:59 UTC</text>
   <rect class="ra_r-blink" x="922" y="227" width="6.5" height="12.5" rx="1" fill="#22d3ee"/>
 
   </g>
